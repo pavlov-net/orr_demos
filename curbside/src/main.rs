@@ -92,7 +92,11 @@ impl Options {
                             std::fs::create_dir_all(&root)?;
                             std::fs::write(
                                 root.join(format!("{course}.txt")),
-                                format!("hash {}\n{}", track.signature(), track.layout()),
+                                format!(
+                                    "hash {}\n{}",
+                                    race::Track::signature(course),
+                                    track.layout()
+                                ),
                             )?;
                         }
                     }

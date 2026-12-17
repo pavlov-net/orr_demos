@@ -1,5 +1,5 @@
 #usda 1.0
-# route 475e1c8321de145cbe178ae91d6f4ce30bfa67f22b5491a69218deda59d92d69
+# route 2ee2a47104d8383a02cf036872dcf8e8dabd5aa5dd6ed34c22e170d9b0360272
 (
     defaultPrim = "World"
     metersPerUnit = 1

@@ -10,6 +10,40 @@ pub(crate) const GRID: [(f32, f32); CARS] =
     [(0.39, 1.70), (-0.39, 1.40), (0.39, 0.75), (-0.39, 0.45)];
 pub(crate) const HALF_WIDTH: f32 = 1.5;
 
+fn route_lines(route: &str) -> impl Iterator<Item = &str> {
+    route
+        .lines()
+        .map(str::trim)
+        .filter(|line| !line.is_empty() && !line.starts_with('#'))
+}
+
+// Exported transforms depend on platform math. Bump the version when the same
+// route inputs would produce different geometry.
+fn route_signature(route: &str) -> String {
+    let mut hash = blake3::Hasher::new();
+    hash.update(b"curbside-route-v1\0");
+    hash.update(&HALF_WIDTH.to_le_bytes());
+    for line in route_lines(route) {
+        for field in line.split_whitespace() {
+            hash.update(field.as_bytes());
+            hash.update(b"\0");
+        }
+        hash.update(b"\n");
+    }
+    hash.finalize().to_hex().to_string()
+}
+
+#[test]
+fn route_signature_ignores_text_formatting_but_preserves_field_boundaries() {
+    let signature = route_signature("0 -18 4 7.5 0.21\n");
+    assert_eq!(
+        signature,
+        route_signature("# start\r\n\r\n0\t-18  4 7.5 0.21\r\n")
+    );
+    assert_ne!(signature, route_signature("0 -18 4 7.5 0.25\n"));
+    assert_ne!(signature, route_signature("0 -1 84 7.5 0.21\n"));
+}
+
 pub(crate) struct Section {
     pub pos: Vec3,
     pub forward: Vec3,
@@ -190,10 +224,7 @@ impl Track {
         let profile = course.profile();
         let (mut hills, mut banks, mut widths) = (Vec::new(), Vec::new(), Vec::new());
         let mut obstacles = Vec::new();
-        let corners: Vec<_> = profile
-            .route
-            .lines()
-            .filter(|line| !line.is_empty() && !line.starts_with('#'))
+        let corners: Vec<_> = route_lines(profile.route)
             .filter_map(|line| {
                 let mut fields = line.split_whitespace();
                 let first = fields.next()?;
@@ -457,8 +488,8 @@ impl Track {
         lines
     }
 
-    pub(crate) fn signature(&self) -> String {
-        blake3::hash(self.layout().as_bytes()).to_hex().to_string()
+    pub(crate) fn signature(course: Course) -> String {
+        route_signature(course.profile().route)
     }
 
     pub(crate) fn bounds(&self) -> (Vec3, Vec3) {

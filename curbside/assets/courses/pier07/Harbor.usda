@@ -1,5 +1,5 @@
 #usda 1.0
-# route 08f281a7e3e72c3d81c11fb92471078bb76d146d2894c3395249ff587e88c389
+# route 1f1df069aabe1da9752c109abf159737b88b1875f073f6ca9788d36844667fcd
 (
     defaultPrim = "Harbor"
     subLayers = [@Signs.usdc@, @Machinery.usdc@, @Finishes.usdc@]

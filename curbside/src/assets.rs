@@ -32,6 +32,26 @@ fn sources(dir: &Path, hasher: &mut blake3::Hasher) -> Result<()> {
     Ok(())
 }
 
+fn checked_route(course: Course, dir: &Path) -> Result<String> {
+    let signature = Track::signature(course);
+    let layer = if course == Course::Pier07 {
+        "Harbor.usda"
+    } else {
+        "World.usda"
+    };
+    let stage = fs::read_to_string(dir.join(layer))?;
+    let exported = stage
+        .lines()
+        .nth(1)
+        .and_then(|s| s.strip_prefix("# route "));
+    ensure!(
+        exported == Some(signature.as_str()),
+        "{course}: {layer} has route {}, expected {signature}. Re-export the circuit after changing the layout.",
+        exported.unwrap_or("<missing>")
+    );
+    Ok(signature)
+}
+
 pub(crate) fn prepare(course: Course, force: bool) -> Result<PathBuf> {
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("assets");
     let dir = course.dir(&root);
@@ -48,21 +68,11 @@ pub(crate) fn prepare(course: Course, force: bool) -> Result<PathBuf> {
     let Target::File(path) = archive.output.clone() else {
         unreachable!()
     };
-    let track = Track::new(course);
-    let signature = track.signature();
-    let layer = if course == Course::Pier07 {
-        "Harbor.usda"
-    } else {
-        "World.usda"
-    };
-    ensure!(
-        fs::read_to_string(dir.join(layer))?.lines().nth(1)
-            == Some(&format!("# route {signature}")),
-        "{course} route and visuals do not match. Re-export the circuit before cooking."
-    );
+    let signature = checked_route(course, &dir)?;
     let stamp = work.join("sources.hash");
     let mut h = blake3::Hasher::new();
     h.update(include_bytes!("../../Cargo.lock"));
+    h.update(signature.as_bytes());
     h.update(&PAVEMENT_SCHEMA.to_le_bytes());
     h.update(include_bytes!("assets/paint.rs"));
     h.update(include_bytes!("race/track.rs"));
@@ -74,6 +84,7 @@ pub(crate) fn prepare(course: Course, force: bool) -> Result<PathBuf> {
     sources(&dir, &mut h)?;
     let key = h.finalize().to_hex().to_string();
     if force || !path.exists() || !stamp.exists() || fs::read_to_string(&stamp)? != key {
+        let track = Track::new(course);
         log::info!("Cooking {course} and the grid from USD and MaterialX…");
         paint::bake(
             &mut archive.assets,
@@ -238,8 +249,9 @@ impl Pavement {
         let (layers, info) = data.split_at(size);
         let course: Course = std::str::from_utf8(&info[64..])?.parse()?;
         ensure!(
-            &info[..64] == Track::new(course).signature().as_bytes(),
-            "{course}: mismatched course layout in archive"
+            &info[..64] == Track::signature(course).as_bytes(),
+            "{course}: stale route in {}. Rebuild with --course {course} --cook.",
+            path.display()
         );
         Ok(Self {
             course,
@@ -302,6 +314,15 @@ impl Pavement {
         let profile = self.course.profile();
         (layer.x, profile.crest - layer.y * profile.relief)
     }
+}
+
+#[test]
+fn exported_routes_match_all_courses() -> Result<()> {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("assets");
+    for course in Course::ALL {
+        checked_route(course, &course.dir(&root))?;
+    }
+    Ok(())
 }
 
 #[test]
