@@ -12,7 +12,7 @@ audio = ["dep:fmod-oxide"]
 [dependencies]
 anyhow = "1"
 blake3 = "1"
-egui = { version = "0.38", features = ["default_fonts"] }
+egui = { version = "0.38", default-features = false }
 env_logger = "0.11"
 log = "0.4"
 fmod-oxide = { version = "0.2.2", optional = true }
@@ -21,7 +21,9 @@ hecs = "0.11.4"
 png = "0.18"
 rapier3d = "0.36.1"
 raw-window-handle = { version = "0.6", features = ["std"] }
-sdl3 = { version = "0.23.0", features = ["raw-window-handle", "build-from-source-static"] }
+sdl3 = { version = "0.23.0", features = ["raw-window-handle"] }
+# Select static linking on SDL core so Cargo doesn't resolve image, mixer and TTF sources.
+sdl3-sys = { version = "0.7.4", features = ["build-from-source-static"] }
 
 orr = "=0.0.2"
 orr_color = "=0.0.2"

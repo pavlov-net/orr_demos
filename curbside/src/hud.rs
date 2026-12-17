@@ -1,8 +1,21 @@
 use crate::course::Course;
 use crate::race::{CARS, LAPS, NUMBERS, Race};
 use egui::{
-    Align2, Color32 as Color, Direction, FontId, Painter, Pos2, Rect, Shape, Stroke, Ui, vec2,
+    Align2, Color32 as Color, Direction, FontData, FontDefinitions, FontId, Painter, Pos2, Rect,
+    Shape, Stroke, Ui, vec2,
 };
+
+pub(crate) fn context() -> egui::Context {
+    let ctx = egui::Context::default();
+    let mut fonts = FontDefinitions::empty();
+    let face = FontData::from_static(include_bytes!("../assets/fonts/FiraMono-Medium.ttf"));
+    fonts.font_data.insert("Fira Mono".into(), face.into());
+    for family in fonts.families.values_mut() {
+        family.push("Fira Mono".into());
+    }
+    ctx.set_fonts(fonts);
+    ctx
+}
 
 pub(crate) struct Status {
     pub loading: Option<Course>,

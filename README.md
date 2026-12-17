@@ -107,6 +107,12 @@ cargo run --release --locked -p curbside -- --course frost --photo target/jump.p
 
 The supplied USD layers, MaterialX graphs and textures are the inputs to the cook. Five courses use indexed normals and texture coordinates to reduce USDC size without changing the triangles. The plant models come from [game-trees](https://github.com/stuartparmenter/game-trees). Some surfaces use image-generated color maps with relief estimated by MoGe2 in Houdini. You can run and cook all courses without the authoring tools.
 
+### Fonts and third-party notices
+
+* The HUD embeds [Fira Mono Medium](curbside/assets/fonts/FiraMono-Medium.ttf) under the [SIL Open Font License 1.1](curbside/assets/fonts/OFL.txt).
+* SDL3 uses HIDAPI for gamepad support. Curbside selects the [BSD-3-Clause terms](curbside/licenses/HIDAPI-BSD.txt) from the [licenses offered by HIDAPI](https://github.com/libsdl-org/SDL/blob/release-3.4.22/src/hidapi/LICENSE.txt).
+* The USD cooker uses `openusd` and `openusd-schemas`. Their Rust code is MIT-licensed, with separate terms for the OpenUSD schema definitions and generated core schemas. See the [Tomorrow Open Source Technology License 1.0](curbside/licenses/OpenUSD-LICENSE.txt) and [Pixar notice](curbside/licenses/OpenUSD-NOTICE.txt).
+
 ### Tests and hooks
 
 ```sh

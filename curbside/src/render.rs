@@ -70,7 +70,7 @@ impl Screen {
             history: engine.history,
             lens: MacroLens::new(engine)?,
             painter: orr_egui::Painter::new(&engine.device, engine.frames)?,
-            ctx: egui::Context::default(),
+            ctx: hud::context(),
             image,
             last: None,
             captures: VecDeque::new(),

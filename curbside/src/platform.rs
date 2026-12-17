@@ -9,6 +9,7 @@ use sdl3::{
     keyboard::{Mod, Scancode as Key},
     video::{FullscreenType, Window},
 };
+use sdl3_sys as _;
 
 use crate::race::Input;
 
