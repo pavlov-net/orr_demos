@@ -7,7 +7,7 @@ use sdl3::{
     gamepad::{Axis, Button, Gamepad, GamepadType},
     joystick::JoystickId,
     keyboard::{Mod, Scancode as Key},
-    video::{FullscreenType, Window},
+    video::{FullscreenType, Window, WindowPos},
 };
 use sdl3_sys as _;
 
@@ -54,13 +54,23 @@ pub(crate) fn steer(value: i16) -> f32 {
 impl Platform {
     pub(crate) fn new([w, h]: [u32; 2]) -> Result<Self> {
         let sdl = sdl3::init()?;
-        let window = sdl
+        let mut window = sdl
             .video()?
             .window("Curbside", w, h)
             .position_centered()
             .resizable()
             .high_pixel_density()
             .build()?;
+        // SDL sizes windows in points. macOS backs each with `pixel_density` pixels (2 on Retina),
+        // Windows with one. `--size` names pixels, so the window renders as many everywhere.
+        let density = window.pixel_density();
+        if density > 1.0 {
+            window.set_size(
+                (w as f32 / density).round() as u32,
+                (h as f32 / density).round() as u32,
+            )?;
+            window.set_position(WindowPos::Centered, WindowPos::Centered);
+        }
         Ok(Self {
             window,
             events: sdl.event_pump()?,
