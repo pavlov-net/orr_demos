@@ -20,9 +20,15 @@ fn main() {
         .compile()
         .expect("atmosphere kernels");
 
+    // `reconstruction`: the target has a backend for ray reconstruction and frame generation.
     println!("cargo::rustc-check-cfg=cfg(dlss)");
-    if env::var_os("DEP_ORR_DLSS").is_some() {
+    println!("cargo::rustc-check-cfg=cfg(reconstruction)");
+    let dlss = env::var_os("DEP_ORR_DLSS").is_some();
+    if dlss {
         println!("cargo::rustc-cfg=dlss");
+    }
+    if dlss || env::var("CARGO_CFG_TARGET_VENDOR").unwrap() == "apple" {
+        println!("cargo::rustc-cfg=reconstruction");
     }
     println!("cargo::rerun-if-changed=build.rs");
     println!("cargo::rerun-if-env-changed=FMOD_SYS_FMOD_DIRECTORY");

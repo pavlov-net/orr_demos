@@ -281,12 +281,16 @@ fn report_pacing(display: &Display, samples: &[Instant]) {
     if let Some(latency) = display.latency() {
         latency.timings(&mut reports);
     }
+    let presented = display.last_presented();
     log::info!(
-        "Display   VSync {}   Reflex handle {}   driver reports {}   frame generation {:?}",
+        "Display   VSync {}   Reflex handle {}   driver reports {}   frame generation {:?}, \
+         generating {} at {:?}",
         display.request().vsync,
         display.latency().is_some(),
         reports.len(),
-        display.frame_generation_mode()
+        display.frame_generation_mode(),
+        presented.map_or(0, |p| p.generated),
+        presented.map(|p| p.extent)
     );
     let mut intervals: Vec<_> = samples
         .windows(2)
@@ -377,6 +381,17 @@ fn main() -> Result<()> {
                 engine.frames,
             )?;
             display.set_low_latency(true, false);
+            #[cfg(reconstruction)]
+            if let Some(backend) = &engine.backend {
+                use orr::output::{FrameGenerationBackend, FrameGenerationMode};
+                let mode = backend
+                    .max_generated(&engine.device, display.latency().is_some())
+                    .map(FrameGenerationMode::recommended)
+                    .and_then(|mode| display.set_frame_generation(backend.clone(), mode));
+                if let Err(err) = mode {
+                    log::warn!("Frame generation unavailable: {err}");
+                }
+            }
             Ok(display)
         })
         .transpose()?;

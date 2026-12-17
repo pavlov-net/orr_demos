@@ -11,11 +11,20 @@ use std::{fs, path::Path, sync::Arc, thread};
 #[cfg(dlss)]
 const PROJECT: Uuid = Uuid::from_u128(0x0a631ccf_27be_484b_b503_7f563f32b529);
 
+/// The platform's ray reconstruction and frame generation backend.
+#[cfg(dlss)]
+pub(crate) type Backend = DlssSdk;
+#[cfg(all(reconstruction, not(dlss)))]
+pub(crate) type Backend = orr::output::MetalFx;
+
 pub(crate) struct Engine {
     pub renderer: Renderer,
     pub history: ViewHistoryId,
     pub frames: u32,
     pub device: Device,
+    /// Also handed to the display for frame generation.
+    #[cfg(reconstruction)]
+    pub backend: Option<Backend>,
     loading: Arc<Loading>,
     workers: Vec<thread::JoinHandle<()>>,
 }
@@ -48,13 +57,20 @@ impl Engine {
         };
         let frames = desc.frames_in_flight;
         let mut renderer = Renderer::new(&device, desc)?;
+        // The renderer makes no backend of its own. A view's default request,
+        // `Reconstruction::Upscale(Auto)`, renders below the output and the backend's ray
+        // reconstruction denoises and upscales it.
         #[cfg(dlss)]
-        match DlssSdk::new(&device, PROJECT) {
-            Ok(sdk) => {
-                renderer.set_reconstruction(sdk);
-            }
-            Err(DlssError::NoSdk) => {}
+        let backend = match DlssSdk::new(&device, PROJECT) {
+            Ok(sdk) => Some(sdk),
+            Err(DlssError::NoSdk) => None,
             Err(err) => return Err(err.into()),
+        };
+        #[cfg(all(reconstruction, not(dlss)))]
+        let backend = Some(orr::output::MetalFx::new(&device));
+        #[cfg(reconstruction)]
+        if let Some(backend) = &backend {
+            renderer.set_reconstruction(backend.clone());
         }
         if renderer.reconstruction_support().is_none() {
             log::warn!("Ray reconstruction unavailable. Real-time frames will be noisy.");
@@ -75,6 +91,8 @@ impl Engine {
             history,
             frames,
             device,
+            #[cfg(reconstruction)]
+            backend,
             loading,
             workers,
         })
