@@ -1,0 +1,45 @@
+#usda 1.0
+# route 08f281a7e3e72c3d81c11fb92471078bb76d146d2894c3395249ff587e88c389
+(
+    defaultPrim = "Harbor"
+    subLayers = [@Signs.usdc@, @Machinery.usdc@, @Finishes.usdc@]
+    upAxis = "Y"
+    metersPerUnit = 1
+)
+
+def Xform "Harbor"
+{
+    def Xform "Course" (
+        prepend references = @Course.usda@
+    ) {}
+    def Xform "Flyover" (
+        prepend references = @Flyover.usda@
+    ) {}
+    def Xform "Tide" (
+        prepend references = @Tide.usda@
+    ) {}
+    def Xform "Market" (
+        prepend references = @Market.usda@
+    ) {}
+    def Xform "Arcade" (
+        prepend references = @Arcade.usda@
+    ) {}
+    def Xform "NetLoft" (
+        prepend references = @NetLoft.usda@
+    ) {}
+    def Xform "Koi" (
+        prepend references = @Koi.usda@
+    ) {}
+    def Xform "Dock" (
+        prepend references = @Dock.usda@
+    ) {}
+    def Xform "Breakwater" (
+        prepend references = @Breakwater.usda@
+    ) {}
+    def Xform "Freight" (
+        prepend references = @Freight.usda@
+    ) {}
+    def Xform "Dockworks" (
+        prepend references = @Dockworks.usdc@
+    ) {}
+}

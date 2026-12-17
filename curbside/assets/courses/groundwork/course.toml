@@ -1,0 +1,28 @@
+[[archive]]
+output = "../../../../target/curbside/groundwork.orr"
+
+[[archive.asset]]
+name = "environment"
+usd = { path = "World.usda", settings.mesh.position_step_log2 = -15, settings.mesh.displace_static = { max_edge = 0.048, target_error = 0.0009 } }
+
+[[archive.asset]]
+name = "pavement"
+[archive.asset.usd]
+path = "Floor.usda"
+[archive.asset.usd.settings.mesh]
+position_step_log2 = -15
+displace_static = { max_edge = 0.017, target_error = 0.00018 }
+lod = { discrete = { errors = [0.00055, 0.0015, 0.004] } }
+
+[[archive.asset]]
+name = "summit"
+[archive.asset.usd]
+path = "Summit.usdc"
+[archive.asset.usd.settings.mesh]
+position_step_log2 = -15
+displace_static = { max_edge = 0.035, target_error = 0.00028 }
+lod = { discrete = { errors = [0.00055, 0.0015, 0.004] } }
+
+[[archive.asset]]
+name = "surface"
+materialx = { path = "Floor.mtlx", material = "Floor" }

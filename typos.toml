@@ -1,0 +1,24 @@
+[default]
+locale = "en-us"
+
+[default.extend-words]
+ba = "ba"
+nd = "nd"
+lod = "lod"
+metalness = "metalness"
+# British spellings the en-us locale lets through.
+cancelled = "canceled"
+cancelling = "canceling"
+grey = "gray"
+greyscale = "grayscale"
+labelled = "labeled"
+labelling = "labeling"
+maths = "math"
+rasterisation = "rasterization"
+rasterise = "rasterize"
+rasterised = "rasterized"
+rasteriser = "rasterizer"
+rasterises = "rasterizes"
+
+[files]
+extend-exclude = ["Cargo.lock", "target/**"]

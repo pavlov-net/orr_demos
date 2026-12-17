@@ -1,0 +1,24 @@
+#usda 1.0
+(
+    defaultPrim = "LeftTire"
+    upAxis = "Y"
+    metersPerUnit = 1
+)
+
+def Xform "LeftTire" (
+    prepend references = @Left.usda@
+)
+{
+    over "Paint_202330_1" (
+        active = false
+    ) {}
+    over "Metal_474448_5" (
+        active = false
+    ) {}
+    over "Metal_e3e3db_6" (
+        active = false
+    ) {}
+    over "Metal_ffc569_7" (
+        active = false
+    ) {}
+}

@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<materialx version="1.39">
+  <image name="tar" type="color3" colorspace="srgb_texture">
+    <input name="file" type="filename" value="aggregate.png"/>
+  </image>
+  <image name="film" type="float">
+    <input name="file" type="filename" value="roughness.png"/>
+  </image>
+  <image name="water" type="float">
+    <input name="file" type="filename" value="water.png"/>
+  </image>
+  <image name="stone" type="vector3">
+    <input name="file" type="filename" value="normal.png"/>
+  </image>
+  <normalmap name="profile" type="vector3">
+    <input name="in" type="vector3" nodename="stone"/>
+  </normalmap>
+  <image name="ripples" type="vector3">
+    <input name="file" type="filename" value="ripple.png"/>
+  </image>
+  <normalmap name="meniscus" type="vector3">
+    <input name="in" type="vector3" nodename="ripples"/>
+  </normalmap>
+  <image name="beads" type="float">
+    <input name="file" type="filename" value="beading.png"/>
+  </image>
+  <open_pbr_surface name="asphalt" type="surfaceshader">
+    <input name="base_color" type="color3" nodename="tar"/>
+    <input name="specular_ior" type="float" value="1.42"/>
+    <input name="geometry_normal" type="vector3" nodename="profile"/>
+    <input name="specular_roughness" type="float" nodename="film"/>
+    <input name="coat_weight" type="float" nodename="water"/>
+    <input name="coat_roughness" type="float" nodename="beads"/>
+    <input name="geometry_coat_normal" type="vector3" nodename="meniscus"/>
+    <input name="coat_ior" type="float" value="1.333"/>
+    <input name="base_diffuse_roughness" type="float" value="0.7"/>
+  </open_pbr_surface>
+  <surfacematerial name="Rain" type="material">
+    <input name="surfaceshader" type="surfaceshader" nodename="asphalt"/>
+  </surfacematerial>
+</materialx>

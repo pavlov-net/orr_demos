@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<materialx version="1.39">
+  <image name="pigment" type="color3" colorspace="srgb_texture">
+    <input name="file" type="filename" value="color.png"/>
+  </image>
+  <image name="texture" type="float">
+    <input name="file" type="filename" value="roughness.png"/>
+  </image>
+  <image name="water" type="float">
+    <input name="file" type="filename" value="water.png"/>
+  </image>
+  <image name="grain" type="vector3">
+    <input name="file" type="filename" value="normal.png"/>
+  </image>
+  <normalmap name="profile" type="vector3">
+    <input name="in" type="vector3" nodename="grain"/>
+  </normalmap>
+  <open_pbr_surface name="surface" type="surfaceshader">
+    <input name="base_color" type="color3" nodename="pigment"/>
+    <input name="geometry_normal" type="vector3" nodename="profile"/>
+    <input name="specular_roughness" type="float" nodename="texture"/>
+    <input name="coat_weight" type="float" nodename="water"/>
+    <input name="coat_roughness" type="float" value="0.075"/>
+    <input name="coat_ior" type="float" value="1.333"/>
+  </open_pbr_surface>
+  <surfacematerial name="Floor" type="material">
+    <input name="surfaceshader" type="surfaceshader" nodename="surface"/>
+  </surfacematerial>
+</materialx>

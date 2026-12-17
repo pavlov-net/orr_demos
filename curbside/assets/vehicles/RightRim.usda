@@ -1,0 +1,24 @@
+#usda 1.0
+(
+    defaultPrim = "RightRim"
+    upAxis = "Y"
+    metersPerUnit = 1
+)
+
+def Xform "RightRim" (
+    prepend references = @Right.usda@
+)
+{
+    over "Paint_19191d_0" (
+        active = false
+    ) {}
+    over "Paint_232329_2" (
+        active = false
+    ) {}
+    over "Paint_beb4a0_3" (
+        active = false
+    ) {}
+    over "Paint_f64b1c_4" (
+        active = false
+    ) {}
+}

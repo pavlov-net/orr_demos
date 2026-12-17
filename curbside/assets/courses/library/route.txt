@@ -1,0 +1,25 @@
+# Corner X Z radius [jump distance from straight start, rise] in meters
+0 -40 6 15 0.17
+-22 -40 5
+-22 -65 6
+51 -65 6 22 0.22
+51 -46 4
+15 -46 5
+15 -23 4
+52 -23 6
+52 20 6 14 0.18
+30 20 4
+30 -5 4
+16 -5 4
+16 20 5
+0 20 5
+
+# Book carts line the reading hall and constrict the return through the stacks.
+widen 0.25 116 123 138 145
+widen 0.28 178 184 188 194
+widen -0.31 205 211 220 226
+obstacle 69 -1 0.52 0.84 0.87
+obstacle 125 1 0.52 0.84 0.87
+obstacle 136 -1 0.52 0.84 0.87
+obstacle 186 1 0.52 0.84 0.87
+obstacle 328 -1 0.52 0.84 0.87

@@ -1,0 +1,1176 @@
+#usda 1.0
+(
+    defaultPrim = "Arcade"
+    upAxis = "Y"
+    metersPerUnit = 1
+)
+
+def Xform "Arcade" (
+    prepend references = @geo/Arcade.usdc@
+)
+{
+    over "Paint_101823_0" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Arcade/Looks/Paint_101823_0>
+    }
+    over "Paint_1b2422_1" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Arcade/Looks/Paint_1b2422_1>
+    }
+    over "Paint_1c1c20_2" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Arcade/Looks/Paint_1c1c20_2>
+    }
+    over "Paint_1e1e20_3" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Arcade/Looks/Paint_1e1e20_3>
+    }
+    over "Paint_216a60_4" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Arcade/Looks/Paint_216a60_4>
+    }
+    over "Paint_284049_5" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Arcade/Looks/Paint_284049_5>
+    }
+    over "Paint_3d5921_6" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Arcade/Looks/Paint_3d5921_6>
+    }
+    over "Paint_625448_7" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Arcade/Looks/Paint_625448_7>
+    }
+    over "Paint_663524_8" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Arcade/Looks/Paint_663524_8>
+    }
+    over "Paint_6c3629_9" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Arcade/Looks/Paint_6c3629_9>
+    }
+    over "Paint_743822_10" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Arcade/Looks/Paint_743822_10>
+    }
+    over "Paint_917041_11" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Arcade/Looks/Paint_917041_11>
+    }
+    over "Paint_94742c_12" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Arcade/Looks/Paint_94742c_12>
+    }
+    over "Paint_975227_13" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Arcade/Looks/Paint_975227_13>
+    }
+    over "Paint_b26a36_14" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Arcade/Looks/Paint_b26a36_14>
+    }
+    over "Paint_ba5f1c_15" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Arcade/Looks/Paint_ba5f1c_15>
+    }
+    over "Paint_c8371f_16" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Arcade/Looks/Paint_c8371f_16>
+    }
+    over "Paint_ceb682_17" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Arcade/Looks/Paint_ceb682_17>
+    }
+    over "Paint_d0a972_18" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Arcade/Looks/Paint_d0a972_18>
+    }
+    over "Paint_dbd1b7_19" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Arcade/Looks/Paint_dbd1b7_19>
+    }
+    over "Paint_e49631_20" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Arcade/Looks/Paint_e49631_20>
+    }
+    over "Paint_efac36_21" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Arcade/Looks/Paint_efac36_21>
+    }
+    over "Paint_f8e9be_22" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Arcade/Looks/Paint_f8e9be_22>
+    }
+    over "Paint_ffc779_23" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Arcade/Looks/Paint_ffc779_23>
+    }
+    over "Metal_29363e_24" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Arcade/Looks/Metal_29363e_24>
+    }
+    over "Metal_49494a_25" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Arcade/Looks/Metal_49494a_25>
+    }
+    over "Metal_554f4d_26" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Arcade/Looks/Metal_554f4d_26>
+    }
+    over "Metal_785842_27" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Arcade/Looks/Metal_785842_27>
+    }
+    over "Metal_7f887c_28" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Arcade/Looks/Metal_7f887c_28>
+    }
+    over "Metal_877368_29" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Arcade/Looks/Metal_877368_29>
+    }
+    over "Metal_9da5aa_30" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Arcade/Looks/Metal_9da5aa_30>
+    }
+    over "Metal_c19354_31" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Arcade/Looks/Metal_c19354_31>
+    }
+    def SphereLight "Bulb_0"
+    {
+        float inputs:radius = 0.041
+        float inputs:intensity = 36
+        color3f inputs:color = (1.0000000, 0.5840784, 0.2501583)
+        bool inputs:normalize = true
+        double3 xformOp:translate = (2.6230001, 1.364, -5.885)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+    def Scope "Looks"
+    {
+
+    def Material "Paint_101823_0"
+    {
+        token outputs:mtlx:surface.connect = </Arcade/Looks/Paint_101823_0/Finish.outputs:out>
+        token outputs:surface.connect = </Arcade/Looks/Paint_101823_0/Preview.outputs:surface>
+
+        def Shader "Finish"
+        {
+            uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+            color3f inputs:base_color = (0.0051815, 0.0091341, 0.0168074)
+            float inputs:base_metalness = 0
+            float inputs:specular_roughness = 0.414
+            float inputs:coat_weight = 0
+            float inputs:coat_roughness = 0
+            float inputs:emission_luminance = 0
+            color3f inputs:emission_color = (0.0051815, 0.0091341, 0.0168074)
+
+            token outputs:out
+        }
+        def Shader "Preview"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.0051815, 0.0091341, 0.0168074)
+            float inputs:roughness = 0.414
+            float inputs:metallic = 0
+            float inputs:clearcoat = 0
+            float inputs:clearcoatRoughness = 0
+            token outputs:surface
+        }
+    }
+
+    def Material "Paint_1b2422_1"
+    {
+        token outputs:mtlx:surface.connect = </Arcade/Looks/Paint_1b2422_1/Finish.outputs:out>
+        token outputs:surface.connect = </Arcade/Looks/Paint_1b2422_1/Preview.outputs:surface>
+
+        def Shader "Finish"
+        {
+            uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+            color3f inputs:base_color = (0.0109601, 0.0176420, 0.0159963)
+            float inputs:base_metalness = 0
+            float inputs:specular_roughness = 0.145
+            float inputs:coat_weight = 1
+            float inputs:coat_roughness = 0.046
+            float inputs:emission_luminance = 0
+            color3f inputs:emission_color = (0.0109601, 0.0176420, 0.0159963)
+
+            token outputs:out
+        }
+        def Shader "Preview"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.0109601, 0.0176420, 0.0159963)
+            float inputs:roughness = 0.145
+            float inputs:metallic = 0
+            float inputs:clearcoat = 1
+            float inputs:clearcoatRoughness = 0.046
+            token outputs:surface
+        }
+    }
+
+    def Material "Paint_1c1c20_2"
+    {
+        token outputs:mtlx:surface.connect = </Arcade/Looks/Paint_1c1c20_2/Finish.outputs:out>
+        token outputs:surface.connect = </Arcade/Looks/Paint_1c1c20_2/Preview.outputs:surface>
+
+        def Shader "Finish"
+        {
+            uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+            color3f inputs:base_color = (0.0116122, 0.0116122, 0.0144438)
+            float inputs:base_metalness = 0
+            float inputs:specular_roughness = 0.569
+            float inputs:coat_weight = 0
+            float inputs:coat_roughness = 0
+            float inputs:emission_luminance = 0
+            color3f inputs:emission_color = (0.0116122, 0.0116122, 0.0144438)
+
+            token outputs:out
+        }
+        def Shader "Preview"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.0116122, 0.0116122, 0.0144438)
+            float inputs:roughness = 0.569
+            float inputs:metallic = 0
+            float inputs:clearcoat = 0
+            float inputs:clearcoatRoughness = 0
+            token outputs:surface
+        }
+    }
+
+    def Material "Paint_1e1e20_3"
+    {
+        token outputs:mtlx:surface.connect = </Arcade/Looks/Paint_1e1e20_3/Finish.outputs:out>
+        token outputs:surface.connect = </Arcade/Looks/Paint_1e1e20_3/Preview.outputs:surface>
+
+        def Shader "Finish"
+        {
+            uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+            color3f inputs:base_color = (0.0129830, 0.0129830, 0.0144438)
+            float inputs:base_metalness = 0
+            float inputs:specular_roughness = 0.59
+            float inputs:coat_weight = 0
+            float inputs:coat_roughness = 0
+            float inputs:emission_luminance = 0
+            color3f inputs:emission_color = (0.0129830, 0.0129830, 0.0144438)
+
+            token outputs:out
+        }
+        def Shader "Preview"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.0129830, 0.0129830, 0.0144438)
+            float inputs:roughness = 0.59
+            float inputs:metallic = 0
+            float inputs:clearcoat = 0
+            float inputs:clearcoatRoughness = 0
+            token outputs:surface
+        }
+    }
+
+    def Material "Paint_216a60_4"
+    {
+        token outputs:mtlx:surface.connect = </Arcade/Looks/Paint_216a60_4/Finish.outputs:out>
+        token outputs:surface.connect = </Arcade/Looks/Paint_216a60_4/Preview.outputs:surface>
+
+        def Shader "Finish"
+        {
+            uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+            color3f inputs:base_color = (0.0152085, 0.1441285, 0.1169707)
+            float inputs:base_metalness = 0
+            float inputs:specular_roughness = 0.276
+            float inputs:coat_weight = 0.44
+            float inputs:coat_roughness = 0.12
+            float inputs:emission_luminance = 0
+            color3f inputs:emission_color = (0.0152085, 0.1441285, 0.1169707)
+
+            token outputs:out
+        }
+        def Shader "Preview"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.0152085, 0.1441285, 0.1169707)
+            float inputs:roughness = 0.276
+            float inputs:metallic = 0
+            float inputs:clearcoat = 0.44
+            float inputs:clearcoatRoughness = 0.12
+            token outputs:surface
+        }
+    }
+
+    def Material "Paint_284049_5"
+    {
+        token outputs:mtlx:surface.connect = </Arcade/Looks/Paint_284049_5/Finish.outputs:out>
+        token outputs:surface.connect = </Arcade/Looks/Paint_284049_5/Preview.outputs:surface>
+
+        def Shader "Finish"
+        {
+            uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+            color3f inputs:base_color = (0.0212190, 0.0512695, 0.0666259)
+            float inputs:base_metalness = 0
+            float inputs:specular_roughness = 0.145
+            float inputs:coat_weight = 1
+            float inputs:coat_roughness = 0.046
+            float inputs:emission_luminance = 0
+            color3f inputs:emission_color = (0.0212190, 0.0512695, 0.0666259)
+
+            token outputs:out
+        }
+        def Shader "Preview"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.0212190, 0.0512695, 0.0666259)
+            float inputs:roughness = 0.145
+            float inputs:metallic = 0
+            float inputs:clearcoat = 1
+            float inputs:clearcoatRoughness = 0.046
+            token outputs:surface
+        }
+    }
+
+    def Material "Paint_3d5921_6"
+    {
+        token outputs:mtlx:surface.connect = </Arcade/Looks/Paint_3d5921_6/Finish.outputs:out>
+        token outputs:surface.connect = </Arcade/Looks/Paint_3d5921_6/Preview.outputs:surface>
+
+        def Shader "Finish"
+        {
+            uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+            color3f inputs:base_color = (0.0466651, 0.0998987, 0.0152085)
+            float inputs:base_metalness = 0
+            float inputs:specular_roughness = 0.145
+            float inputs:coat_weight = 1
+            float inputs:coat_roughness = 0.046
+            float inputs:emission_luminance = 0
+            color3f inputs:emission_color = (0.0466651, 0.0998987, 0.0152085)
+
+            token outputs:out
+        }
+        def Shader "Preview"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.0466651, 0.0998987, 0.0152085)
+            float inputs:roughness = 0.145
+            float inputs:metallic = 0
+            float inputs:clearcoat = 1
+            float inputs:clearcoatRoughness = 0.046
+            token outputs:surface
+        }
+    }
+
+    def Material "Paint_625448_7"
+    {
+        token outputs:mtlx:surface.connect = </Arcade/Looks/Paint_625448_7/Finish.outputs:out>
+        token outputs:surface.connect = </Arcade/Looks/Paint_625448_7/Preview.outputs:surface>
+
+        def Shader "Finish"
+        {
+            uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+            color3f inputs:base_color = (0.1221388, 0.0886556, 0.0648033)
+            float inputs:base_metalness = 0
+            float inputs:specular_roughness = 0.672
+            float inputs:coat_weight = 0
+            float inputs:coat_roughness = 0
+            float inputs:emission_luminance = 0
+            color3f inputs:emission_color = (0.1221388, 0.0886556, 0.0648033)
+
+            token outputs:out
+        }
+        def Shader "Preview"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.1221388, 0.0886556, 0.0648033)
+            float inputs:roughness = 0.672
+            float inputs:metallic = 0
+            float inputs:clearcoat = 0
+            float inputs:clearcoatRoughness = 0
+            token outputs:surface
+        }
+    }
+
+    def Material "Paint_663524_8"
+    {
+        token outputs:mtlx:surface.connect = </Arcade/Looks/Paint_663524_8/Finish.outputs:out>
+        token outputs:surface.connect = </Arcade/Looks/Paint_663524_8/Preview.outputs:surface>
+
+        def Shader "Finish"
+        {
+            uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+            color3f inputs:base_color = (0.1328683, 0.0356013, 0.0176420)
+            float inputs:base_metalness = 0
+            float inputs:specular_roughness = 0.145
+            float inputs:coat_weight = 1
+            float inputs:coat_roughness = 0.046
+            float inputs:emission_luminance = 0
+            color3f inputs:emission_color = (0.1328683, 0.0356013, 0.0176420)
+
+            token outputs:out
+        }
+        def Shader "Preview"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.1328683, 0.0356013, 0.0176420)
+            float inputs:roughness = 0.145
+            float inputs:metallic = 0
+            float inputs:clearcoat = 1
+            float inputs:clearcoatRoughness = 0.046
+            token outputs:surface
+        }
+    }
+
+    def Material "Paint_6c3629_9"
+    {
+        token outputs:mtlx:surface.connect = </Arcade/Looks/Paint_6c3629_9/Finish.outputs:out>
+        token outputs:surface.connect = </Arcade/Looks/Paint_6c3629_9/Preview.outputs:surface>
+
+        def Shader "Finish"
+        {
+            uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+            color3f inputs:base_color = (0.1499598, 0.0368894, 0.0221739)
+            float inputs:base_metalness = 0
+            float inputs:specular_roughness = 0.286
+            float inputs:coat_weight = 0
+            float inputs:coat_roughness = 0
+            float inputs:emission_luminance = 0
+            color3f inputs:emission_color = (0.1499598, 0.0368894, 0.0221739)
+
+            token outputs:out
+        }
+        def Shader "Preview"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.1499598, 0.0368894, 0.0221739)
+            float inputs:roughness = 0.286
+            float inputs:metallic = 0
+            float inputs:clearcoat = 0
+            float inputs:clearcoatRoughness = 0
+            token outputs:surface
+        }
+    }
+
+    def Material "Paint_743822_10"
+    {
+        token outputs:mtlx:surface.connect = </Arcade/Looks/Paint_743822_10/Finish.outputs:out>
+        token outputs:surface.connect = </Arcade/Looks/Paint_743822_10/Preview.outputs:surface>
+
+        def Shader "Finish"
+        {
+            uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+            color3f inputs:base_color = (0.1746474, 0.0395462, 0.0159963)
+            float inputs:base_metalness = 0
+            float inputs:specular_roughness = 0.44
+            float inputs:coat_weight = 0
+            float inputs:coat_roughness = 0
+            float inputs:emission_luminance = 0
+            color3f inputs:emission_color = (0.1746474, 0.0395462, 0.0159963)
+
+            token outputs:out
+        }
+        def Shader "Preview"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.1746474, 0.0395462, 0.0159963)
+            float inputs:roughness = 0.44
+            float inputs:metallic = 0
+            float inputs:clearcoat = 0
+            float inputs:clearcoatRoughness = 0
+            token outputs:surface
+        }
+    }
+
+    def Material "Paint_917041_11"
+    {
+        token outputs:mtlx:surface.connect = </Arcade/Looks/Paint_917041_11/Finish.outputs:out>
+        token outputs:surface.connect = </Arcade/Looks/Paint_917041_11/Preview.outputs:surface>
+
+        def Shader "Finish"
+        {
+            uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+            color3f inputs:base_color = (0.2831487, 0.1620294, 0.0528606)
+            float inputs:base_metalness = 0
+            float inputs:specular_roughness = 0.702
+            float inputs:coat_weight = 0
+            float inputs:coat_roughness = 0
+            float inputs:emission_luminance = 0
+            color3f inputs:emission_color = (0.2831487, 0.1620294, 0.0528606)
+
+            token outputs:out
+        }
+        def Shader "Preview"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.2831487, 0.1620294, 0.0528606)
+            float inputs:roughness = 0.702
+            float inputs:metallic = 0
+            float inputs:clearcoat = 0
+            float inputs:clearcoatRoughness = 0
+            token outputs:surface
+        }
+    }
+
+    def Material "Paint_94742c_12"
+    {
+        token outputs:mtlx:surface.connect = </Arcade/Looks/Paint_94742c_12/Finish.outputs:out>
+        token outputs:surface.connect = </Arcade/Looks/Paint_94742c_12/Preview.outputs:surface>
+
+        def Shader "Finish"
+        {
+            uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+            color3f inputs:base_color = (0.2961383, 0.1746474, 0.0251869)
+            float inputs:base_metalness = 0
+            float inputs:specular_roughness = 0.117
+            float inputs:coat_weight = 0
+            float inputs:coat_roughness = 0
+            float inputs:emission_luminance = 0
+            color3f inputs:emission_color = (0.2961383, 0.1746474, 0.0251869)
+
+            token outputs:out
+        }
+        def Shader "Preview"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.2961383, 0.1746474, 0.0251869)
+            float inputs:roughness = 0.117
+            float inputs:metallic = 0
+            float inputs:clearcoat = 0
+            float inputs:clearcoatRoughness = 0
+            token outputs:surface
+        }
+    }
+
+    def Material "Paint_975227_13"
+    {
+        token outputs:mtlx:surface.connect = </Arcade/Looks/Paint_975227_13/Finish.outputs:out>
+        token outputs:surface.connect = </Arcade/Looks/Paint_975227_13/Preview.outputs:surface>
+
+        def Shader "Finish"
+        {
+            uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+            color3f inputs:base_color = (0.3094689, 0.0843762, 0.0202886)
+            float inputs:base_metalness = 0
+            float inputs:specular_roughness = 0.31
+            float inputs:coat_weight = 0
+            float inputs:coat_roughness = 0
+            float inputs:emission_luminance = 0
+            color3f inputs:emission_color = (0.3094689, 0.0843762, 0.0202886)
+
+            token outputs:out
+        }
+        def Shader "Preview"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.3094689, 0.0843762, 0.0202886)
+            float inputs:roughness = 0.31
+            float inputs:metallic = 0
+            float inputs:clearcoat = 0
+            float inputs:clearcoatRoughness = 0
+            token outputs:surface
+        }
+    }
+
+    def Material "Paint_b26a36_14"
+    {
+        token outputs:mtlx:surface.connect = </Arcade/Looks/Paint_b26a36_14/Finish.outputs:out>
+        token outputs:surface.connect = </Arcade/Looks/Paint_b26a36_14/Preview.outputs:surface>
+
+        def Shader "Finish"
+        {
+            uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+            color3f inputs:base_color = (0.4452012, 0.1441285, 0.0368894)
+            float inputs:base_metalness = 0
+            float inputs:specular_roughness = 0.38
+            float inputs:coat_weight = 0.46
+            float inputs:coat_roughness = 0.226
+            float inputs:emission_luminance = 0
+            color3f inputs:emission_color = (0.4452012, 0.1441285, 0.0368894)
+
+            token outputs:out
+        }
+        def Shader "Preview"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.4452012, 0.1441285, 0.0368894)
+            float inputs:roughness = 0.38
+            float inputs:metallic = 0
+            float inputs:clearcoat = 0.46
+            float inputs:clearcoatRoughness = 0.226
+            token outputs:surface
+        }
+    }
+
+    def Material "Paint_ba5f1c_15"
+    {
+        token outputs:mtlx:surface.connect = </Arcade/Looks/Paint_ba5f1c_15/Finish.outputs:out>
+        token outputs:surface.connect = </Arcade/Looks/Paint_ba5f1c_15/Preview.outputs:surface>
+
+        def Shader "Finish"
+        {
+            uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+            color3f inputs:base_color = (0.4910209, 0.1144354, 0.0116122)
+            float inputs:base_metalness = 0
+            float inputs:specular_roughness = 0.31
+            float inputs:coat_weight = 0
+            float inputs:coat_roughness = 0
+            float inputs:emission_luminance = 0
+            color3f inputs:emission_color = (0.4910209, 0.1144354, 0.0116122)
+
+            token outputs:out
+        }
+        def Shader "Preview"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.4910209, 0.1144354, 0.0116122)
+            float inputs:roughness = 0.31
+            float inputs:metallic = 0
+            float inputs:clearcoat = 0
+            float inputs:clearcoatRoughness = 0
+            token outputs:surface
+        }
+    }
+
+    def Material "Paint_c8371f_16"
+    {
+        token outputs:mtlx:surface.connect = </Arcade/Looks/Paint_c8371f_16/Finish.outputs:out>
+        token outputs:surface.connect = </Arcade/Looks/Paint_c8371f_16/Preview.outputs:surface>
+
+        def Shader "Finish"
+        {
+            uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+            color3f inputs:base_color = (0.5775805, 0.0382044, 0.0137021)
+            float inputs:base_metalness = 0
+            float inputs:specular_roughness = 0.288
+            float inputs:coat_weight = 0.52
+            float inputs:coat_roughness = 0.166
+            float inputs:emission_luminance = 0
+            color3f inputs:emission_color = (0.5775805, 0.0382044, 0.0137021)
+
+            token outputs:out
+        }
+        def Shader "Preview"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.5775805, 0.0382044, 0.0137021)
+            float inputs:roughness = 0.288
+            float inputs:metallic = 0
+            float inputs:clearcoat = 0.52
+            float inputs:clearcoatRoughness = 0.166
+            token outputs:surface
+        }
+    }
+
+    def Material "Paint_ceb682_17"
+    {
+        token outputs:mtlx:surface.connect = </Arcade/Looks/Paint_ceb682_17/Finish.outputs:out>
+        token outputs:surface.connect = </Arcade/Looks/Paint_ceb682_17/Preview.outputs:surface>
+
+        def Shader "Finish"
+        {
+            uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+            color3f inputs:base_color = (0.6172066, 0.4677838, 0.2232280)
+            float inputs:base_metalness = 0
+            float inputs:specular_roughness = 0.661
+            float inputs:coat_weight = 0
+            float inputs:coat_roughness = 0
+            float inputs:emission_luminance = 0
+            color3f inputs:emission_color = (0.6172066, 0.4677838, 0.2232280)
+
+            token outputs:out
+        }
+        def Shader "Preview"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.6172066, 0.4677838, 0.2232280)
+            float inputs:roughness = 0.661
+            float inputs:metallic = 0
+            float inputs:clearcoat = 0
+            float inputs:clearcoatRoughness = 0
+            token outputs:surface
+        }
+    }
+
+    def Material "Paint_d0a972_18"
+    {
+        token outputs:mtlx:surface.connect = </Arcade/Looks/Paint_d0a972_18/Finish.outputs:out>
+        token outputs:surface.connect = </Arcade/Looks/Paint_d0a972_18/Preview.outputs:surface>
+
+        def Shader "Finish"
+        {
+            uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+            color3f inputs:base_color = (0.6307572, 0.3967552, 0.1682694)
+            float inputs:base_metalness = 0
+            float inputs:specular_roughness = 0.493
+            float inputs:coat_weight = 0
+            float inputs:coat_roughness = 0
+            float inputs:emission_luminance = 0
+            color3f inputs:emission_color = (0.6307572, 0.3967552, 0.1682694)
+
+            token outputs:out
+        }
+        def Shader "Preview"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.6307572, 0.3967552, 0.1682694)
+            float inputs:roughness = 0.493
+            float inputs:metallic = 0
+            float inputs:clearcoat = 0
+            float inputs:clearcoatRoughness = 0
+            token outputs:surface
+        }
+    }
+
+    def Material "Paint_dbd1b7_19"
+    {
+        token outputs:mtlx:surface.connect = </Arcade/Looks/Paint_dbd1b7_19/Finish.outputs:out>
+        token outputs:surface.connect = </Arcade/Looks/Paint_dbd1b7_19/Preview.outputs:surface>
+
+        def Shader "Finish"
+        {
+            uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+            color3f inputs:base_color = (0.7083758, 0.6375968, 0.4735315)
+            float inputs:base_metalness = 0
+            float inputs:specular_roughness = 0.647
+            float inputs:coat_weight = 0
+            float inputs:coat_roughness = 0
+            float inputs:emission_luminance = 0
+            color3f inputs:emission_color = (0.7083758, 0.6375968, 0.4735315)
+
+            token outputs:out
+        }
+        def Shader "Preview"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.7083758, 0.6375968, 0.4735315)
+            float inputs:roughness = 0.647
+            float inputs:metallic = 0
+            float inputs:clearcoat = 0
+            float inputs:clearcoatRoughness = 0
+            token outputs:surface
+        }
+    }
+
+    def Material "Paint_e49631_20"
+    {
+        token outputs:mtlx:surface.connect = </Arcade/Looks/Paint_e49631_20/Finish.outputs:out>
+        token outputs:surface.connect = </Arcade/Looks/Paint_e49631_20/Preview.outputs:surface>
+
+        def Shader "Finish"
+        {
+            uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+            color3f inputs:base_color = (0.7758222, 0.3049873, 0.0307134)
+            float inputs:base_metalness = 0
+            float inputs:specular_roughness = 0.31
+            float inputs:coat_weight = 0
+            float inputs:coat_roughness = 0
+            float inputs:emission_luminance = 0
+            color3f inputs:emission_color = (0.7758222, 0.3049873, 0.0307134)
+
+            token outputs:out
+        }
+        def Shader "Preview"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.7758222, 0.3049873, 0.0307134)
+            float inputs:roughness = 0.31
+            float inputs:metallic = 0
+            float inputs:clearcoat = 0
+            float inputs:clearcoatRoughness = 0
+            token outputs:surface
+        }
+    }
+
+    def Material "Paint_efac36_21"
+    {
+        token outputs:mtlx:surface.connect = </Arcade/Looks/Paint_efac36_21/Finish.outputs:out>
+        token outputs:surface.connect = </Arcade/Looks/Paint_efac36_21/Preview.outputs:surface>
+
+        def Shader "Finish"
+        {
+            uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+            color3f inputs:base_color = (0.8631572, 0.4125426, 0.0368894)
+            float inputs:base_metalness = 0
+            float inputs:specular_roughness = 0.377
+            float inputs:coat_weight = 0
+            float inputs:coat_roughness = 0
+            float inputs:emission_luminance = 0
+            color3f inputs:emission_color = (0.8631572, 0.4125426, 0.0368894)
+
+            token outputs:out
+        }
+        def Shader "Preview"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.8631572, 0.4125426, 0.0368894)
+            float inputs:roughness = 0.377
+            float inputs:metallic = 0
+            float inputs:clearcoat = 0
+            float inputs:clearcoatRoughness = 0
+            token outputs:surface
+        }
+    }
+
+    def Material "Paint_f8e9be_22"
+    {
+        token outputs:mtlx:surface.connect = </Arcade/Looks/Paint_f8e9be_22/Finish.outputs:out>
+        token outputs:surface.connect = </Arcade/Looks/Paint_f8e9be_22/Preview.outputs:surface>
+
+        def Shader "Finish"
+        {
+            uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+            color3f inputs:base_color = (0.9386857, 0.8148466, 0.5149177)
+            float inputs:base_metalness = 0
+            float inputs:specular_roughness = 0.21
+            float inputs:coat_weight = 0.41
+            float inputs:coat_roughness = 0.111
+            float inputs:emission_luminance = 0
+            color3f inputs:emission_color = (0.9386857, 0.8148466, 0.5149177)
+
+            token outputs:out
+        }
+        def Shader "Preview"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.9386857, 0.8148466, 0.5149177)
+            float inputs:roughness = 0.21
+            float inputs:metallic = 0
+            float inputs:clearcoat = 0.41
+            float inputs:clearcoatRoughness = 0.111
+            token outputs:surface
+        }
+    }
+
+    def Material "Paint_ffc779_23"
+    {
+        token outputs:mtlx:surface.connect = </Arcade/Looks/Paint_ffc779_23/Finish.outputs:out>
+        token outputs:surface.connect = </Arcade/Looks/Paint_ffc779_23/Preview.outputs:surface>
+
+        def Shader "Finish"
+        {
+            uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+            color3f inputs:base_color = (1.0000000, 0.5711249, 0.1912017)
+            float inputs:base_metalness = 0
+            float inputs:specular_roughness = 0.32
+            float inputs:coat_weight = 0
+            float inputs:coat_roughness = 0
+            float inputs:emission_luminance = 58
+            color3f inputs:emission_color = (1.0000000, 0.5711249, 0.1912017)
+
+            token outputs:out
+        }
+        def Shader "Preview"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (1.0000000, 0.5711249, 0.1912017)
+            float inputs:roughness = 0.32
+            float inputs:metallic = 0
+            float inputs:clearcoat = 0
+            float inputs:clearcoatRoughness = 0
+            token outputs:surface
+        }
+    }
+
+    def Material "Metal_29363e_24"
+    {
+        token outputs:mtlx:surface.connect = </Arcade/Looks/Metal_29363e_24/Finish.outputs:out>
+        token outputs:surface.connect = </Arcade/Looks/Metal_29363e_24/Preview.outputs:surface>
+
+        def Shader "Finish"
+        {
+            uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+            color3f inputs:base_color = (0.0221739, 0.0368894, 0.0481718)
+            float inputs:base_metalness = 1
+            float inputs:specular_roughness = 0.271
+            float inputs:coat_weight = 0
+            float inputs:coat_roughness = 0
+            float inputs:emission_luminance = 0
+            color3f inputs:emission_color = (0.0221739, 0.0368894, 0.0481718)
+
+            token outputs:out
+        }
+        def Shader "Preview"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.0221739, 0.0368894, 0.0481718)
+            float inputs:roughness = 0.271
+            float inputs:metallic = 1
+            float inputs:clearcoat = 0
+            float inputs:clearcoatRoughness = 0
+            token outputs:surface
+        }
+    }
+
+    def Material "Metal_49494a_25"
+    {
+        token outputs:mtlx:surface.connect = </Arcade/Looks/Metal_49494a_25/Finish.outputs:out>
+        token outputs:surface.connect = </Arcade/Looks/Metal_49494a_25/Preview.outputs:surface>
+
+        def Shader "Finish"
+        {
+            uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+            color3f inputs:base_color = (0.0666259, 0.0666259, 0.0684782)
+            float inputs:base_metalness = 1
+            float inputs:specular_roughness = 0.401
+            float inputs:coat_weight = 0
+            float inputs:coat_roughness = 0
+            float inputs:emission_luminance = 0
+            color3f inputs:emission_color = (0.0666259, 0.0666259, 0.0684782)
+
+            token outputs:out
+        }
+        def Shader "Preview"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.0666259, 0.0666259, 0.0684782)
+            float inputs:roughness = 0.401
+            float inputs:metallic = 1
+            float inputs:clearcoat = 0
+            float inputs:clearcoatRoughness = 0
+            token outputs:surface
+        }
+    }
+
+    def Material "Metal_554f4d_26"
+    {
+        token outputs:mtlx:surface.connect = </Arcade/Looks/Metal_554f4d_26/Finish.outputs:out>
+        token outputs:surface.connect = </Arcade/Looks/Metal_554f4d_26/Preview.outputs:surface>
+
+        def Shader "Finish"
+        {
+            uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+            color3f inputs:base_color = (0.0908417, 0.0781874, 0.0742136)
+            float inputs:base_metalness = 1
+            float inputs:specular_roughness = 0.46
+            float inputs:coat_weight = 0
+            float inputs:coat_roughness = 0
+            float inputs:emission_luminance = 0
+            color3f inputs:emission_color = (0.0908417, 0.0781874, 0.0742136)
+
+            token outputs:out
+        }
+        def Shader "Preview"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.0908417, 0.0781874, 0.0742136)
+            float inputs:roughness = 0.46
+            float inputs:metallic = 1
+            float inputs:clearcoat = 0
+            float inputs:clearcoatRoughness = 0
+            token outputs:surface
+        }
+    }
+
+    def Material "Metal_785842_27"
+    {
+        token outputs:mtlx:surface.connect = </Arcade/Looks/Metal_785842_27/Finish.outputs:out>
+        token outputs:surface.connect = </Arcade/Looks/Metal_785842_27/Preview.outputs:surface>
+
+        def Shader "Finish"
+        {
+            uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+            color3f inputs:base_color = (0.1878208, 0.0975873, 0.0544803)
+            float inputs:base_metalness = 1
+            float inputs:specular_roughness = 0.441
+            float inputs:coat_weight = 0
+            float inputs:coat_roughness = 0
+            float inputs:emission_luminance = 0
+            color3f inputs:emission_color = (0.1878208, 0.0975873, 0.0544803)
+
+            token outputs:out
+        }
+        def Shader "Preview"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.1878208, 0.0975873, 0.0544803)
+            float inputs:roughness = 0.441
+            float inputs:metallic = 1
+            float inputs:clearcoat = 0
+            float inputs:clearcoatRoughness = 0
+            token outputs:surface
+        }
+    }
+
+    def Material "Metal_7f887c_28"
+    {
+        token outputs:mtlx:surface.connect = </Arcade/Looks/Metal_7f887c_28/Finish.outputs:out>
+        token outputs:surface.connect = </Arcade/Looks/Metal_7f887c_28/Preview.outputs:surface>
+
+        def Shader "Finish"
+        {
+            uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+            color3f inputs:base_color = (0.2122308, 0.2462013, 0.2015563)
+            float inputs:base_metalness = 1
+            float inputs:specular_roughness = 0.41
+            float inputs:coat_weight = 0
+            float inputs:coat_roughness = 0
+            float inputs:emission_luminance = 0
+            color3f inputs:emission_color = (0.2122308, 0.2462013, 0.2015563)
+
+            token outputs:out
+        }
+        def Shader "Preview"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.2122308, 0.2462013, 0.2015563)
+            float inputs:roughness = 0.41
+            float inputs:metallic = 1
+            float inputs:clearcoat = 0
+            float inputs:clearcoatRoughness = 0
+            token outputs:surface
+        }
+    }
+
+    def Material "Metal_877368_29"
+    {
+        token outputs:mtlx:surface.connect = </Arcade/Looks/Metal_877368_29/Finish.outputs:out>
+        token outputs:surface.connect = </Arcade/Looks/Metal_877368_29/Preview.outputs:surface>
+
+        def Shader "Finish"
+        {
+            uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+            color3f inputs:base_color = (0.2422811, 0.1714411, 0.1384316)
+            float inputs:base_metalness = 1
+            float inputs:specular_roughness = 0.297
+            float inputs:coat_weight = 0
+            float inputs:coat_roughness = 0
+            float inputs:emission_luminance = 0
+            color3f inputs:emission_color = (0.2422811, 0.1714411, 0.1384316)
+
+            token outputs:out
+        }
+        def Shader "Preview"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.2422811, 0.1714411, 0.1384316)
+            float inputs:roughness = 0.297
+            float inputs:metallic = 1
+            float inputs:clearcoat = 0
+            float inputs:clearcoatRoughness = 0
+            token outputs:surface
+        }
+    }
+
+    def Material "Metal_9da5aa_30"
+    {
+        token outputs:mtlx:surface.connect = </Arcade/Looks/Metal_9da5aa_30/Finish.outputs:out>
+        token outputs:surface.connect = </Arcade/Looks/Metal_9da5aa_30/Preview.outputs:surface>
+
+        def Shader "Finish"
+        {
+            uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+            color3f inputs:base_color = (0.3371636, 0.3762621, 0.4019778)
+            float inputs:base_metalness = 1
+            float inputs:specular_roughness = 0.27
+            float inputs:coat_weight = 0
+            float inputs:coat_roughness = 0
+            float inputs:emission_luminance = 0
+            color3f inputs:emission_color = (0.3371636, 0.3762621, 0.4019778)
+
+            token outputs:out
+        }
+        def Shader "Preview"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.3371636, 0.3762621, 0.4019778)
+            float inputs:roughness = 0.27
+            float inputs:metallic = 1
+            float inputs:clearcoat = 0
+            float inputs:clearcoatRoughness = 0
+            token outputs:surface
+        }
+    }
+
+    def Material "Metal_c19354_31"
+    {
+        token outputs:mtlx:surface.connect = </Arcade/Looks/Metal_c19354_31/Finish.outputs:out>
+        token outputs:surface.connect = </Arcade/Looks/Metal_c19354_31/Preview.outputs:surface>
+
+        def Shader "Finish"
+        {
+            uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+            color3f inputs:base_color = (0.5332764, 0.2917706, 0.0886556)
+            float inputs:base_metalness = 1
+            float inputs:specular_roughness = 0.268
+            float inputs:coat_weight = 0
+            float inputs:coat_roughness = 0
+            float inputs:emission_luminance = 0
+            color3f inputs:emission_color = (0.5332764, 0.2917706, 0.0886556)
+
+            token outputs:out
+        }
+        def Shader "Preview"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor = (0.5332764, 0.2917706, 0.0886556)
+            float inputs:roughness = 0.268
+            float inputs:metallic = 1
+            float inputs:clearcoat = 0
+            float inputs:clearcoatRoughness = 0
+            token outputs:surface
+        }
+    }
+    }
+}
