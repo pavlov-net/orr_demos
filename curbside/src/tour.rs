@@ -8,7 +8,7 @@ use std::{
 };
 
 enum Phase {
-    Warming(u8),
+    Warming,
     Ready,
     Running(Instant),
     Holding,
@@ -43,7 +43,7 @@ impl Tour {
         Self {
             first,
             duration: Duration::from_secs(u64::from(seconds)),
-            phase: Phase::Warming(0),
+            phase: Phase::Warming,
             commands,
         }
     }
@@ -65,7 +65,7 @@ impl Tour {
         Ok(())
     }
 
-    pub(crate) fn frame(&mut self, course: Course, now: Instant) -> Result<Step> {
+    pub(crate) fn frame(&mut self, course: Course, now: Instant, ready: bool) -> Result<Step> {
         let command = match self.commands.as_ref().map(Receiver::try_recv) {
             Some(Ok(line)) => Some(line?),
             Some(Err(TryRecvError::Disconnected)) => return Ok(Step::Exit),
@@ -75,13 +75,9 @@ impl Tour {
         let last = next == self.first;
         match (&mut self.phase, command.as_deref()) {
             (_, Some("abort")) => return Ok(Step::Exit),
-            (Phase::Warming(frames), None) => {
-                // Let exposure and reconstruction settle on the static opening shot.
-                *frames += 1;
-                if *frames == 24 {
-                    self.signal("ready", course)?;
-                    self.phase = Phase::Ready;
-                }
+            (Phase::Warming, None) if ready => {
+                self.signal("ready", course)?;
+                self.phase = Phase::Ready;
             }
             (Phase::Running(start), None) if now.duration_since(*start) >= self.duration => {
                 self.signal(if last { "done" } else { "pause" }, course)?;
@@ -98,7 +94,7 @@ impl Tour {
                     self.phase = Phase::Running(now);
                 }
                 Phase::Holding => {
-                    self.phase = Phase::Warming(0);
+                    self.phase = Phase::Warming;
                     return Ok(if last { Step::Exit } else { Step::Load(next) });
                 }
                 _ => {}

@@ -11,14 +11,12 @@ audio = ["dep:fmod-oxide"]
 
 [dependencies]
 anyhow = "1"
-blake3 = "1"
+curbside-course = { path = "course" }
 egui = { version = "0.38", default-features = false }
 env_logger = "0.11"
 log = "0.4"
 fmod-oxide = { version = "0.2.2", optional = true }
 glam = "0.34"
-hecs = "0.11.4"
-png = "0.18"
 rapier3d = "0.36.1"
 raw-window-handle = { version = "0.6", features = ["std"] }
 sdl3 = { version = "0.23.0", features = ["raw-window-handle"] }
@@ -26,11 +24,12 @@ sdl3 = { version = "0.23.0", features = ["raw-window-handle"] }
 sdl3-sys = { version = "0.7.4", features = ["build-from-source-static"] }
 
 orr = "=0.0.2"
-orr_color = "=0.0.2"
-orr_cook = { version = "=0.0.2", default-features = false }
 orr_egui = "=0.0.2"
 orr_atmosphere = "=0.0.2"
 orr_shaders = "=0.0.2"
+
+[dev-dependencies]
+curbside-course = { path = "course", features = ["bake"] }
 
 [build-dependencies]
 orr_shaders = { version = "=0.0.2", features = ["build"] }

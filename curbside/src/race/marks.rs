@@ -1,15 +1,12 @@
 use super::{CARS, Car, DT, HZ, WHEEL_RADIUS};
 use crate::course::Course;
+pub(crate) use curbside_course::marks::{LENGTH, TREAD_LENGTH, TREAD_WIDTH, WIDTH};
 use glam::Vec3;
 
 // Every ray hit in a spatial bin visits its decals. Keep a bounded ring
 // plus a live end for each wheel so the newest print reaches the tire.
 const HISTORY: usize = 96;
 pub(crate) const COUNT: usize = HISTORY + 4 * CARS;
-pub(crate) const WIDTH: f32 = 28. / 1024.;
-pub(crate) const LENGTH: f32 = 112. / 1024.;
-pub(crate) const TREAD_WIDTH: f32 = 32. / 1024.;
-pub(crate) const TREAD_LENGTH: f32 = 448. / 1024.;
 pub(crate) const OVERLAP: f32 = 2. / 1024.;
 const WET_LIFETIME: f32 = 0.55;
 const CIRCUMFERENCE: f32 = std::f32::consts::TAU * WHEEL_RADIUS;

@@ -1,4 +1,4 @@
-use super::audit::blob;
+use super::blob;
 use anyhow::{Context, Result};
 use orr::{
     Renderer,
@@ -10,7 +10,7 @@ use orr::{
     },
     scene::{BoundTexture, MaterialGpu, MaterialId, MaterialWriter, MountId, binding_sampler},
 };
-use std::path::Path;
+use std::collections::HashMap;
 
 fn header(pack: &Archive, id: AssetId) -> Result<TextureHeader> {
     let entry = pack.find(id).context("missing density texture")?;
@@ -27,21 +27,22 @@ pub(crate) struct Checker(Vec<Pair>);
 
 impl Checker {
     pub(crate) fn load(
-        path: &Path,
+        pack: &Archive,
         renderer: &Renderer,
         device: &Device,
         mount: MountId,
     ) -> Result<Self> {
-        let pack = Archive::open(path)?;
         let checker = AssetId::from_name("density");
-        let tile = header(&pack, checker)?;
+        let tile = header(pack, checker)?;
+        let texture = renderer.texture(mount, checker)?;
+        let mut headers = HashMap::new();
         let mut pairs = Vec::new();
         for entry in pack
             .entries()
             .iter()
             .filter(|e| e.class == Class::Material as u16)
         {
-            let m = Material::from_bytes(&blob(&pack, entry, 0)?)?;
+            let m = Material::from_bytes(&blob(pack, entry, 0)?)?;
             let mut bound = [BoundTexture::NONE; slot::COUNT];
             let mut finest = None;
             let mut max_area = 0.;
@@ -49,7 +50,13 @@ impl Checker {
                 if binding.texture == AssetId::NONE {
                     continue;
                 }
-                let t = header(&pack, binding.texture)?;
+                let t = if let Some(&t) = headers.get(&binding.texture) {
+                    t
+                } else {
+                    let t = header(pack, binding.texture)?;
+                    headers.insert(binding.texture, t);
+                    t
+                };
                 bound[slot] = BoundTexture {
                     index: renderer.texture(mount, binding.texture)?,
                     primaries: t.primaries,
@@ -84,7 +91,7 @@ impl Checker {
             color.texture = checker;
             color.uv_set = m.textures[index].uv_set;
             maps[slot::BASE_COLOR] = BoundTexture {
-                index: renderer.texture(mount, checker)?,
+                index: texture,
                 sampler: device.sampler(&binding_sampler(color))?,
                 primaries: tile.primaries,
                 ..BoundTexture::NONE

@@ -483,24 +483,31 @@ name = "curbside"
 version = "0.1.0"
 dependencies = [
  "anyhow",
- "blake3",
+ "curbside-course",
  "egui",
  "env_logger",
  "fmod-oxide",
  "glam 0.34.3",
- "hecs",
  "log",
  "orr",
  "orr_atmosphere",
- "orr_color",
- "orr_cook",
  "orr_egui",
  "orr_shaders",
- "png",
  "rapier3d",
  "raw-window-handle",
  "sdl3",
  "sdl3-sys",
+]
+
+[[package]]
+name = "curbside-course"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "blake3",
+ "glam 0.34.3",
+ "orr_pack",
+ "png",
 ]
 
 [[package]]
@@ -1030,17 +1037,6 @@ name = "heck"
 version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
-
-[[package]]
-name = "hecs"
-version = "0.11.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "48e3c283d70aecdae2f79a215b362512c0f3ae0d03b61b9eb44f833e553c4a61"
-dependencies = [
- "foldhash",
- "hashbrown 0.17.2",
- "spin",
-]
 
 [[package]]
 name = "image"
@@ -2752,12 +2748,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "spin"
-version = "0.12.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0134f9043ed38b087ac4f7d4af44c79e2c9e5094421fe3164f435ce585953b10"
-
-[[package]]
 name = "stable_deref_trait"
 version = "1.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3234,6 +3224,20 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "05f360fc0b24296329c78fda852a1e9ae82de9cf7b27dae4b7f62f118f77b9ed"
 dependencies = [
  "tap",
+]
+
+[[package]]
+name = "xtask"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "curbside-course",
+ "env_logger",
+ "glam 0.34.3",
+ "log",
+ "orr_cook",
+ "orr_pack",
+ "png",
 ]
 
 [[package]]

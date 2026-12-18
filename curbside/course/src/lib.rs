@@ -1,36 +1,73 @@
-use anyhow::{Context, Result};
-use std::{
-    fmt,
-    path::{Path, PathBuf},
-    str::FromStr,
-};
+//! Circuit layout and the gameplay data stored in each Curbside archive.
 
+pub mod pack;
+#[cfg(feature = "bake")]
+pub mod paint;
+pub mod pavement;
+pub mod track;
+
+/// Widths and lengths of tire decals in meters.
+pub mod marks {
+    /// Width of a dry skid.
+    pub const WIDTH: f32 = 28. / 1024.;
+    /// Length of a dry skid.
+    pub const LENGTH: f32 = 112. / 1024.;
+    /// Width of a tire print.
+    pub const TREAD_WIDTH: f32 = 32. / 1024.;
+    /// Length of a tire print.
+    pub const TREAD_LENGTH: f32 = 448. / 1024.;
+}
+
+/// Vehicle models in starting grid order.
+pub const CARS: [&str; 4] = ["Manta07", "Manta24", "Manta58", "Manta90"];
+
+use anyhow::{Context, Result};
+use std::{fmt, str::FromStr};
+
+/// A race venue, identified by the stem of its cooked archive.
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
-pub(crate) enum Course {
+pub enum Course {
+    /// Night market on the waterfront.
     #[default]
     Pier07,
+    /// Greenhouse.
     Glasshouse,
+    /// Supermarket after hours.
     Supermarket,
+    /// Construction site.
     Groundwork,
+    /// Snow village.
     Frost,
+    /// Library.
     Library,
 }
 
-pub(crate) struct Profile {
+/// Environment and handling settings shared by the race and the cooker.
+pub struct Profile {
+    /// Archive stem and command-line identifier.
     pub id: &'static str,
+    /// District on the starting grid.
     pub district: &'static str,
+    /// Display name.
     pub name: &'static str,
-    pub route: &'static str,
+    route: &'static str,
+    /// Sun elevation in degrees.
     pub sun: f32,
+    /// Height fog density.
     pub fog: f32,
+    /// Grip multiplier.
     pub grip: f32,
+    /// Rolling resistance multiplier.
     pub rolling: f32,
+    /// Full height range of the displacement map in meters.
     pub relief: f32,
+    /// Surface elevation at a depth of zero, in meters.
     pub crest: f32,
 }
 
 impl Course {
-    pub(crate) const ALL: [Self; 6] = [
+    /// Order in the course selector and tour.
+    pub const ALL: [Self; 6] = [
         Self::Pier07,
         Self::Glasshouse,
         Self::Supermarket,
@@ -39,19 +76,21 @@ impl Course {
         Self::Library,
     ];
 
-    pub(crate) fn offset(self, step: isize) -> Self {
+    /// Moves through the course selector with wraparound.
+    pub fn offset(self, step: isize) -> Self {
         let index = Self::ALL.iter().position(|&c| c == self).unwrap();
         Self::ALL[(index as isize + step).rem_euclid(Self::ALL.len() as isize) as usize]
     }
 
-    pub(crate) fn profile(self) -> Profile {
+    /// The settings of this course.
+    pub fn profile(self) -> Profile {
         macro_rules! profile {
             ($id:literal, $district:literal, $name:literal, $sun:expr, $fog:expr, $grip:expr, $rolling:expr, $relief:expr, $crest:expr) => {
                 Profile {
                     id: $id,
                     district: $district,
                     name: $name,
-                    route: include_str!(concat!("../assets/courses/", $id, "/route.txt")),
+                    route: include_str!(concat!("../../assets/courses/", $id, "/route.txt")),
                     sun: $sun,
                     fog: $fog,
                     grip: $grip,
@@ -131,7 +170,9 @@ impl Course {
         }
     }
 
-    pub(crate) fn dir(self, root: &Path) -> PathBuf {
+    #[cfg(feature = "bake")]
+    /// The course folder under the source or working directory.
+    pub fn dir(self, root: &std::path::Path) -> std::path::PathBuf {
         root.join("courses").join(self.profile().id)
     }
 }
@@ -143,7 +184,8 @@ impl FromStr for Course {
             .into_iter()
             .find(|c| c.profile().id == s)
             .with_context(|| {
-                format!("Unknown course {s}. Use --list-courses for available courses.")
+                let ids = Self::ALL.map(|c| c.profile().id).join(", ");
+                format!("Unknown course {s}. Choose from {ids}.")
             })
     }
 }

@@ -1,6 +1,6 @@
 use crate::assets::Pavement;
+use curbside_course::track;
 use glam::{Quat, Vec3};
-use hecs::World;
 use rapier3d::prelude::{ColliderHandle, PhysicsWorld};
 
 pub(crate) mod marks;
@@ -10,13 +10,12 @@ pub(crate) mod spray;
 mod bench;
 mod driver;
 mod physics;
-mod track;
 
 use driver::Driver;
 use physics::Vehicle;
 pub(crate) use track::{GRID, Track};
 
-pub(crate) const CARS: usize = 4;
+pub(crate) const CARS: usize = GRID.len();
 pub(crate) const NUMBERS: [&str; CARS] = ["07", "24", "58", "90"];
 pub(crate) const LAPS: u32 = 3;
 const WHEELBASE: f32 = 0.260;
@@ -66,6 +65,8 @@ pub(crate) struct Car {
     pub best: Option<f32>,
     pub finished: Option<f32>,
 }
+
+const STALL_SECONDS: f32 = 1.25;
 
 #[derive(Default)]
 struct Timing {
@@ -172,17 +173,31 @@ impl Timing {
     }
 }
 
+struct Racer {
+    vehicle: Vehicle,
+    timing: Timing,
+}
+
+impl Racer {
+    fn new(world: &mut PhysicsWorld, pos: Vec3) -> Self {
+        Self {
+            vehicle: Vehicle::new(world, pos),
+            timing: Timing::default(),
+        }
+    }
+}
+
 pub(crate) struct Race {
     pub track: Track,
     pub cars: [Car; CARS],
     pub shells: [usize; CARS],
     previous: [Car; CARS],
     pub time: f32,
-    pub recovered: bool,
-    drivers: World,
+    recovered: [bool; CARS],
+    racers: Vec<Racer>,
     world: PhysicsWorld,
     road: ColliderHandle,
-    pavement: Pavement,
+    pub(crate) pavement: Pavement,
     pub spray: spray::Spray,
     pub marks: marks::Marks,
     ticks: i32,
@@ -193,13 +208,10 @@ impl Race {
     pub(crate) fn new(pavement: Pavement) -> Self {
         let track = Track::new(pavement.course);
         let (mut world, road) = physics::world(&track);
-        let mut drivers = World::new();
         let cars = std::array::from_fn(|i| {
             let (x, z) = GRID[i];
-            let pos = Vec3::new(x, 0.0, z);
-            drivers.spawn((Driver(i), Vehicle::new(&mut world, pos), Timing::default()));
             Car {
-                pos,
+                pos: Vec3::new(x, 0.0, z),
                 grounded: true,
                 progress: -z,
                 lap: 1,
@@ -207,6 +219,10 @@ impl Race {
                 ..Car::default()
             }
         });
+        let racers = cars
+            .iter()
+            .map(|car| Racer::new(&mut world, car.pos))
+            .collect();
         world.detect_collisions(&(), &());
         Self {
             track,
@@ -214,8 +230,8 @@ impl Race {
             shells: std::array::from_fn(|i| i),
             previous: cars,
             time: -3.0,
-            recovered: false,
-            drivers,
+            recovered: [false; CARS],
+            racers,
             world,
             road,
             spray: spray::Spray::new(pavement.course),
@@ -239,23 +255,22 @@ impl Race {
 
     pub(crate) fn reset_car(&mut self) {
         if self.time >= 0.0 && self.cars[0].finished.is_none() {
-            self.recover(std::array::from_fn(|i| i == 0));
+            self.recover(0);
         }
     }
 
-    fn recover(&mut self, mask: [bool; CARS]) {
-        self.recovered = true;
-        for (driver, vehicle, timing) in self
-            .drivers
-            .query_mut::<(&Driver, &mut Vehicle, &mut Timing)>()
-        {
-            if mask[driver.0] {
-                self.marks.disconnect(driver.0);
-                timing.recover(&self.track, &mut self.cars, driver);
-                self.previous[driver.0] = self.cars[driver.0];
-                vehicle.reset(&mut self.world, &self.cars[driver.0]);
-            }
-        }
+    // A manual reset and several simulation steps can precede a single render.
+    pub(crate) fn take_recoveries(&mut self) -> [bool; CARS] {
+        std::mem::take(&mut self.recovered)
+    }
+
+    fn recover(&mut self, i: usize) {
+        let Racer { vehicle, timing } = &mut self.racers[i];
+        self.recovered[i] = true;
+        self.marks.disconnect(i);
+        timing.recover(&self.track, &mut self.cars, &Driver(i));
+        self.previous[i] = self.cars[i];
+        vehicle.reset(&mut self.world, &self.cars[i]);
     }
 
     pub(crate) fn update(&mut self, dt: f32, input: Input) {
@@ -295,7 +310,6 @@ impl Race {
     }
 
     fn advance(&mut self, dt: f32, player: Option<Input>) {
-        self.recovered = false;
         for car in &mut self.cars {
             car.impact = 0.0;
         }
@@ -324,14 +338,14 @@ impl Race {
 
     fn step(&mut self, player: Option<Input>) {
         self.previous = self.cars;
-        for (driver, vehicle) in self.drivers.query_mut::<(&Driver, &mut Vehicle)>() {
-            let car = &self.cars[driver.0];
-            let manual = player.filter(|_| driver.0 == 0 && car.finished.is_none());
+        for (i, racer) in self.racers.iter_mut().enumerate() {
+            let car = &mut self.cars[i];
+            let manual = player.filter(|_| i == 0 && car.finished.is_none());
             let input =
-                manual.unwrap_or_else(|| driver.control(&self.track, &self.previous, self.time));
-            vehicle.drive(
+                manual.unwrap_or_else(|| Driver(i).control(&self.track, &self.previous, self.time));
+            racer.vehicle.drive(
                 &mut self.world,
-                &mut self.cars[driver.0],
+                car,
                 input,
                 manual.is_some(),
                 self.road,
@@ -340,11 +354,7 @@ impl Race {
         }
         self.world.step();
         let mut recover = [false; CARS];
-        for (driver, vehicle, timing) in self
-            .drivers
-            .query_mut::<(&Driver, &mut Vehicle, &mut Timing)>()
-        {
-            let i = driver.0;
+        for (i, Racer { vehicle, timing }) in self.racers.iter_mut().enumerate() {
             let car = &mut self.cars[i];
             let prev = car.pos;
             vehicle.read(&self.world, car);
@@ -361,10 +371,12 @@ impl Race {
             } else {
                 timing.stalled = 0.0;
             }
-            recover[i] = offset > section.half_width || timing.stalled > 1.25;
+            recover[i] = offset > section.half_width || timing.stalled > STALL_SECONDS;
         }
-        if recover.contains(&true) {
-            self.recover(recover);
+        for (i, needed) in recover.into_iter().enumerate() {
+            if needed {
+                self.recover(i);
+            }
         }
     }
 }
@@ -372,6 +384,22 @@ impl Race {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn recoveries_are_per_car_and_survive_all_steps_before_render() {
+        let mut race = Race::new(Pavement::uniform(0));
+        race.demo(3.);
+        race.racers[1].timing.stalled = STALL_SECONDS;
+        race.demo(1. / 60.);
+        assert_eq!(race.take_recoveries(), [false, true, false, false]);
+
+        race.reset_car();
+        race.racers[2].timing.stalled = STALL_SECONDS;
+        race.demo(1. / 60.);
+        assert_eq!(race.take_recoveries(), [true, false, true, false]);
+        race.demo(1. / 60.);
+        assert_eq!(race.take_recoveries(), [false; CARS]);
+    }
 
     #[test]
     fn crowded_gate_recovery_clears_the_course_obstacles() {
@@ -415,7 +443,12 @@ mod tests {
             let mut airborne = [[false; LAPS as usize]; CARS];
             for _ in 0..75 * LAPS * 60 {
                 race.demo(1.0 / 60.0);
-                assert!(!race.recovered, "{course} recovery at {}", race.time);
+                assert_eq!(
+                    race.take_recoveries(),
+                    [false; CARS],
+                    "{course} recovery at {}",
+                    race.time
+                );
                 for (i, car) in race.cars.iter().enumerate() {
                     splashes[i] |= car.wet.iter().any(|&water| water > 0.9);
                     if !car.grounded {

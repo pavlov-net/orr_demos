@@ -26,8 +26,7 @@ impl Driver {
         let apex = [0.40, -0.18, 0.85, -0.46][self.0];
         let mut target = self.lane() + cut * track.line(station - apex);
 
-        // Give a nearby rival a car width to complete a pass. Use the same
-        // pre-step snapshot for both drivers, independent of ECS ordering.
+        // Give a nearby rival a car width to complete a pass.
         for (j, rival) in cars.iter().enumerate() {
             let delta = rival.pos - car.pos;
             if j == self.0 || delta.length_squared() > 16. {

@@ -1,23 +1,15 @@
 use std::{collections::BTreeMap, path::Path};
 
-use super::paint;
-use crate::race::{Track, marks};
 use anyhow::{Context, Result, ensure};
+use curbside_course::{marks, pack::blob, paint};
 use glam::{DMat2, DVec2, DVec3};
-use orr::pack::{
-    Archive, AssetId, Class, Entry,
+use orr_pack::{
+    Archive, AssetId, Class,
     material::{Material, slot},
     mesh::{self, MeshHeader, MeshInfo, PageView},
     model::ModelInfo,
     texture::TextureInfo,
 };
-
-pub(super) fn blob(pack: &Archive, entry: &Entry, index: usize) -> Result<Vec<u8>> {
-    let b = pack.blobs(entry).get(index).context("missing asset blob")?;
-    let mut data = vec![0; b.raw_len as usize];
-    pack.read(b, &mut data)?;
-    Ok(data)
-}
 
 #[derive(Default)]
 struct Coverage {
@@ -89,8 +81,7 @@ impl Coverage {
     }
 }
 
-fn decals(pack: &Archive, track: &Track) -> Result<()> {
-    let list = paint::layout(track);
+fn decals(pack: &Archive, list: &[paint::Mark]) -> Result<()> {
     let mut counts = BTreeMap::new();
     let stamps = list
         .iter()
@@ -145,7 +136,7 @@ fn decals(pack: &Archive, track: &Track) -> Result<()> {
     Ok(())
 }
 
-pub(super) fn report(path: &Path, track: &Track) -> Result<()> {
+pub(super) fn report(path: &Path, list: &[paint::Mark]) -> Result<()> {
     let pack = Archive::open(path)?;
     let mut groups = BTreeMap::<&str, Coverage>::new();
     let find = |id| pack.find(id).with_context(|| format!("missing asset {id}"));
@@ -174,7 +165,7 @@ pub(super) fn report(path: &Path, track: &Track) -> Result<()> {
             let source = find(id)?;
             let group = match name {
                 "environment" => pack.name(source).split("%2F").nth(2).unwrap_or(name),
-                n if super::CARS.contains(&n) => "Manta bodies",
+                n if curbside_course::CARS.contains(&n) => "Manta bodies",
                 "LeftTire" | "RightTire" => "Tires",
                 "LeftRim" | "RightRim" => "Rims",
                 _ => name,
@@ -254,5 +245,5 @@ pub(super) fn report(path: &Path, track: &Track) -> Result<()> {
     if !flat.is_empty() {
         log::info!("  Untextured    {}", flat.join(", "));
     }
-    decals(&pack, track)
+    decals(&pack, list)
 }

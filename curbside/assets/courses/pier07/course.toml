@@ -1,5 +1,5 @@
 [[archive]]
-output = "../../../../target/curbside/night.orr"
+output = "../../../../target/curbside/pier07.orr"
 
 [[archive.asset]]
 name = "environment"

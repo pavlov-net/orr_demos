@@ -1,13 +1,14 @@
-use std::collections::BTreeMap;
+use std::{collections::BTreeMap, time::Instant};
 
 use anyhow::Result;
+use orr::output::Display;
 use sdl3::{
     EventPump, GamepadSubsystem,
     event::{Event, WindowEvent},
     gamepad::{Axis, Button, Gamepad, GamepadType},
     joystick::JoystickId,
     keyboard::{Mod, Scancode as Key},
-    video::{FullscreenType, Window, WindowPos},
+    video::{FullscreenType, Window},
 };
 use sdl3_sys as _;
 
@@ -54,23 +55,13 @@ pub(crate) fn steer(value: i16) -> f32 {
 impl Platform {
     pub(crate) fn new([w, h]: [u32; 2]) -> Result<Self> {
         let sdl = sdl3::init()?;
-        let mut window = sdl
+        let window = sdl
             .video()?
             .window("Curbside", w, h)
             .position_centered()
             .resizable()
             .high_pixel_density()
             .build()?;
-        // SDL sizes windows in points. macOS backs each with `pixel_density` pixels (2 on Retina),
-        // Windows with one. `--size` names pixels, so the window renders as many everywhere.
-        let density = window.pixel_density();
-        if density > 1.0 {
-            window.set_size(
-                (w as f32 / density).round() as u32,
-                (h as f32 / density).round() as u32,
-            )?;
-            window.set_position(WindowPos::Centered, WindowPos::Centered);
-        }
         Ok(Self {
             window,
             events: sdl.event_pump()?,
@@ -200,5 +191,37 @@ impl Platform {
             input.drift |= pad.button(Button::East);
         }
         input
+    }
+}
+
+pub(crate) fn report_pacing(display: &Display, samples: &[Instant]) {
+    let mut reports = Vec::new();
+    if let Some(latency) = display.latency() {
+        latency.timings(&mut reports);
+    }
+    let presented = display.last_presented();
+    log::info!(
+        "Display   VSync {}   Reflex handle {}   driver reports {}   frame generation {:?}, \
+         generating {} at {:?}",
+        display.request().vsync,
+        display.latency().is_some(),
+        reports.len(),
+        display.frame_generation_mode(),
+        presented.map_or(0, |p| p.generated),
+        presented.map(|p| p.extent)
+    );
+    let mut intervals: Vec<_> = samples
+        .windows(2)
+        .map(|s| (s[1] - s[0]).as_secs_f64() * 1000.)
+        .collect();
+    intervals.sort_unstable_by(f64::total_cmp);
+    if let Some(max) = intervals.last() {
+        let n = intervals.len();
+        log::info!(
+            "Input sampling   {n} intervals   median {:.2} ms   p95 {:.2} ms   p99 {:.2} ms   max {max:.2} ms",
+            intervals[n / 2],
+            intervals[n * 95 / 100],
+            intervals[n * 99 / 100]
+        );
     }
 }

@@ -17,8 +17,8 @@ pub(crate) fn context() -> egui::Context {
     ctx
 }
 
-pub(crate) struct Status {
-    pub loading: Option<Course>,
+pub(crate) struct Status<'a> {
+    pub courses: &'a [Course],
     pub paused: bool,
     pub demo: bool,
     pub ready: bool,
@@ -287,7 +287,7 @@ impl Canvas<'_> {
         }
     }
 
-    fn ready(&self, playstation: bool, shell: usize) {
+    fn ready(&self, playstation: bool, shell: usize, courses: &[Course]) {
         let bottom = self.height;
         self.shadow(
             self.rect(0., bottom - 287., self.width, 287.),
@@ -306,10 +306,12 @@ impl Canvas<'_> {
         let selector = bottom - 185.;
         self.slash(x, selector - 24., 317., 48., BLACK.gamma_multiply(0.94));
         self.slash(x + 6., selector - 24., 7., 48., AQUA);
-        self.key(x + 30., selector, if playstation { "<" } else { "[" });
+        if courses.len() > 1 {
+            self.key(x + 30., selector, if playstation { "<" } else { "[" });
+            self.key(x + 265., selector, if playstation { ">" } else { "]" });
+        }
         self.label(x + 77., selector, self.course.profile().name, 17., WHITE);
-        self.key(x + 265., selector, if playstation { ">" } else { "]" });
-        for (i, course) in Course::ALL.into_iter().enumerate() {
+        for (i, &course) in courses.iter().enumerate() {
             self.slash(
                 x + 77. + i as f32 * 27.,
                 selector + 14.,
@@ -612,7 +614,7 @@ impl Canvas<'_> {
         }
     }
 
-    fn gauges(&self, race: &Race, state: &Status) {
+    fn gauges(&self, race: &Race, state: &Status<'_>) {
         let car = &race.cars[0];
         let bottom = self.height;
         let right = self.width;
@@ -758,36 +760,43 @@ impl Canvas<'_> {
     }
 }
 
-pub(crate) fn draw(ui: &mut Ui, race: &Race, state: &Status) {
+fn canvas(ui: &Ui, course: Course) -> Canvas<'_> {
     let rect = ui.max_rect();
     let scale = (rect.width() / 1120.).min(rect.height() / 720.);
-    let canvas = Canvas {
-        course: race.track.course,
+    Canvas {
+        course,
         p: ui.painter(),
         rect,
         scale,
         width: rect.width() / scale,
         height: rect.height() / scale,
-    };
-    if let Some(next) = state.loading {
-        canvas.p.rect_filled(rect, 0, BLACK);
-        canvas.type_at(
-            canvas.width * 0.5,
-            canvas.height * 0.5 - 28.,
-            Align2::CENTER_CENTER,
-            "LOADING COURSE",
-            16.,
-            AQUA,
-        );
-        canvas.type_at(
-            canvas.width * 0.5,
-            canvas.height * 0.5 + 12.,
-            Align2::CENTER_CENTER,
-            next.profile().name,
-            32.,
-            WHITE,
-        );
-    } else if state.compiling {
+    }
+}
+
+pub(crate) fn loading(ui: &mut Ui, next: Course) {
+    let canvas = canvas(ui, next);
+    canvas.p.rect_filled(canvas.rect, 0, BLACK);
+    canvas.type_at(
+        canvas.width * 0.5,
+        canvas.height * 0.5 - 28.,
+        Align2::CENTER_CENTER,
+        "LOADING COURSE",
+        16.,
+        AQUA,
+    );
+    canvas.type_at(
+        canvas.width * 0.5,
+        canvas.height * 0.5 + 12.,
+        Align2::CENTER_CENTER,
+        next.profile().name,
+        32.,
+        WHITE,
+    );
+}
+
+pub(crate) fn draw(ui: &mut Ui, race: &Race, state: &Status<'_>) {
+    let canvas = canvas(ui, race.track.course);
+    if state.compiling {
         canvas.warming(ui.input(|i| i.time));
     } else if state.density && !state.paused {
         canvas.slash(34., 24., 315., 69., BLACK.gamma_multiply(0.92));
@@ -796,7 +805,7 @@ pub(crate) fn draw(ui: &mut Ui, race: &Race, state: &Status) {
         canvas.label(48., 73., "32 × 32 texels", 13., AQUA);
         canvas.label(216., 73., "Road decals", 13., ORANGE);
     } else if state.ready {
-        canvas.ready(state.playstation, race.shells[0]);
+        canvas.ready(state.playstation, race.shells[0], state.courses);
     } else if state.paused {
         canvas.pause(state.playstation);
     } else if let Some(total) = race.cars[0].finished {

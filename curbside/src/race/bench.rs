@@ -23,14 +23,9 @@ fn run_up_to(pavement: &Pavement, jump: bool, speed: f32) -> Race {
         r.track.ramps.clear();
     }
     (r.world, r.road) = physics::world(&r.track);
-    r.drivers.clear();
     let pos = Vec3::Z * GRID[0].1;
     r.cars[0].pos = pos;
-    r.drivers.spawn((
-        Driver(0),
-        Vehicle::new(&mut r.world, pos),
-        Timing::default(),
-    ));
+    r.racers = vec![Racer::new(&mut r.world, pos)];
     r.world.detect_collisions(&(), &());
     r.update(3., Input::default());
     for _ in 0..2 * HZ {
@@ -93,7 +88,7 @@ fn turn(pavement: &Pavement, name: &str, duration: f32, drift: bool, steer: impl
             drift,
         };
         r.update(DT, input);
-        if r.recovered {
+        if r.take_recoveries()[0] {
             println!(
                 "{name}   left the test lane after {:.3} s",
                 tick as f32 * DT
@@ -193,9 +188,7 @@ fn circuit() {
         let mut starts = [0.; CARS];
         for _ in 0..HZ * 75 * LAPS as i32 {
             race.demo(DT);
-            if race.recovered {
-                resets += 1;
-            }
+            resets += race.take_recoveries().into_iter().filter(|&x| x).count();
             for (i, c) in race.cars.iter().enumerate() {
                 let start = c.finished.unwrap_or(race.time) - c.lap_time;
                 if c.lap > 1 && start > starts[i] + DT {
@@ -383,7 +376,7 @@ fn full_power_turn_in_after_the_first_jump_clears_the_outside_wall() {
                 ..FULL
             },
         );
-        assert!(!race.recovered);
+        assert_eq!(race.take_recoveries(), [false; CARS]);
     }
     panic!("didn't complete the first right turn");
 }
@@ -420,9 +413,10 @@ fn steering_responds_promptly_and_unwinds_after_a_puddle() {
 fn full_power_with_one_side_in_water_holds_a_straight_line() {
     let mut race = run_up(&Pavement::split(), false);
     race.update(0.3, FULL);
+    assert!(!race.take_recoveries()[0]);
     let car = &race.cars[0];
     assert!((car.wet[0] - car.wet[1]).abs() > 0.9);
-    assert!(!race.recovered && -car.velocity.z > 5.);
+    assert!(-car.velocity.z > 5.);
     assert!(
         heading(car).abs() < 2. && car.pos.x.abs() < 0.04,
         "yaw {}°, x {} m",

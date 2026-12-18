@@ -1,32 +1,34 @@
+use crate::platform::Platform;
 use anyhow::Result;
 #[cfg(dlss)]
 use orr::output::dlss::{DlssError, DlssSdk, Uuid};
 use orr::{
     Renderer,
     gpu::{self, Device, DeviceDesc, QueueRequest},
-    scene::{Loading, RendererDesc, ViewHistoryId},
+    output::{Display, DisplayRequest},
+    scene::{RendererDesc, ViewHistoryId},
 };
-use std::{fs, path::Path, sync::Arc, thread};
+use raw_window_handle::{HasDisplayHandle, HasWindowHandle};
+use std::{fs, path::Path, sync::mpsc, thread, time::Duration};
 
 #[cfg(dlss)]
 const PROJECT: Uuid = Uuid::from_u128(0x0a631ccf_27be_484b_b503_7f563f32b529);
 
 /// The platform's ray reconstruction and frame generation backend.
 #[cfg(dlss)]
-pub(crate) type Backend = DlssSdk;
+type Backend = DlssSdk;
 #[cfg(all(reconstruction, not(dlss)))]
-pub(crate) type Backend = orr::output::MetalFx;
+type Backend = orr::output::MetalFx;
 
 pub(crate) struct Engine {
     pub renderer: Renderer,
     pub history: ViewHistoryId,
     pub frames: u32,
     pub device: Device,
-    /// Also handed to the display for frame generation.
     #[cfg(reconstruction)]
-    pub backend: Option<Backend>,
-    loading: Arc<Loading>,
+    backend: Option<Backend>,
     workers: Vec<thread::JoinHandle<()>>,
+    stopped: mpsc::Receiver<()>,
 }
 
 impl Engine {
@@ -75,38 +77,80 @@ impl Engine {
         if renderer.reconstruction_support().is_none() {
             log::warn!("Ray reconstruction unavailable. Real-time frames will be noisy.");
         }
-        let loading = renderer.loading();
-        let workers = (0..thread::available_parallelism()?
+        let history = renderer.create_view_history()?;
+        let count = thread::available_parallelism()?
             .get()
             .saturating_sub(1)
-            .max(2))
-            .map(|_| {
-                let queue = Arc::clone(&loading);
-                thread::spawn(move || queue.run_worker())
-            })
-            .collect();
-        let history = renderer.create_view_history()?;
-        Ok(Self {
+            .max(2);
+        let (running, stopped) = mpsc::channel();
+        let mut engine = Self {
             renderer,
             history,
             frames,
             device,
             #[cfg(reconstruction)]
             backend,
-            loading,
-            workers,
-        })
+            workers: Vec::with_capacity(count),
+            stopped,
+        };
+        for i in 0..count {
+            let queue = engine.renderer.loading();
+            let running = running.clone();
+            let worker = thread::Builder::new()
+                .name(format!("orr loader {i}"))
+                .spawn(move || {
+                    queue.run_worker();
+                    drop(running);
+                })?;
+            engine.workers.push(worker);
+        }
+        Ok(engine)
+    }
+
+    pub(crate) fn display(&self, platform: &Platform) -> Result<Display> {
+        let mut display = Display::new(
+            &self.device,
+            platform.window.window_handle()?.as_raw(),
+            platform.window.display_handle()?.as_raw(),
+            &DisplayRequest::default(),
+            self.frames,
+        )?;
+        display.set_low_latency(true, false);
+        #[cfg(reconstruction)]
+        if let Some(backend) = &self.backend {
+            use orr::output::{FrameGenerationBackend, FrameGenerationMode};
+            let result = backend
+                .max_generated(&self.device, display.latency().is_some())
+                .map(FrameGenerationMode::recommended)
+                .and_then(|mode| display.set_frame_generation(backend.clone(), mode));
+            if let Err(err) = result {
+                log::warn!("Frame generation unavailable: {err}");
+            }
+        }
+        Ok(display)
     }
 }
 
 impl Drop for Engine {
     fn drop(&mut self) {
-        self.loading.stop_workers();
-        for job in self.workers.drain(..) {
-            job.join().expect("renderer worker");
+        self.renderer.loading().stop_workers();
+        // The last worker disconnects the channel. A driver compiling a pipeline
+        // cannot be interrupted, so let it finish on its own after the grace period.
+        let all_stopped = matches!(
+            self.stopped.recv_timeout(Duration::from_millis(100)),
+            Err(mpsc::RecvTimeoutError::Disconnected)
+        );
+        for worker in self.workers.drain(..) {
+            if (all_stopped || worker.is_finished())
+                && let Err(panic) = worker.join()
+                && !thread::panicking()
+            {
+                std::panic::resume_unwind(panic);
+            }
         }
     }
 }
+
 #[allow(
     unreachable_pub,
     reason = "The shader linker emits a public kernel set"

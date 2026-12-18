@@ -1,14 +1,18 @@
+//! Road geometry, barriers and racing line.
+
 use std::f32::consts::FRAC_PI_2;
 
 use glam::{Quat, Vec3};
 
-use super::CARS;
-use crate::course::Course;
+use crate::Course;
+#[cfg(feature = "bake")]
 use std::fmt::Write;
 
-pub(crate) const GRID: [(f32, f32); CARS] =
+/// Starting positions in world (X, Z) meters.
+pub const GRID: [(f32, f32); crate::CARS.len()] =
     [(0.39, 1.70), (-0.39, 1.40), (0.39, 0.75), (-0.39, 0.45)];
-pub(crate) const HALF_WIDTH: f32 = 1.5;
+/// Nominal lane extent on each side of the center line, in meters.
+pub const HALF_WIDTH: f32 = 1.5;
 
 fn route_lines(route: &str) -> impl Iterator<Item = &str> {
     route
@@ -44,11 +48,17 @@ fn route_signature_ignores_text_formatting_but_preserves_field_boundaries() {
     assert_ne!(signature, route_signature("0 -1 84 7.5 0.21\n"));
 }
 
-pub(crate) struct Section {
+/// A cross section of the road.
+pub struct Section {
+    /// Center of the road.
     pub pos: Vec3,
+    /// Horizontal tangent in the direction of travel.
     pub forward: Vec3,
+    /// Right vector including the bank slope per horizontal meter.
     pub right: Vec3,
+    /// Heading in radians.
     pub yaw: f32,
+    /// Horizontal distance from the center line to either edge.
     pub half_width: f32,
     grade: f32,
 }
@@ -65,15 +75,18 @@ impl Section {
         }
     }
 
-    pub(super) fn rotation(&self) -> Quat {
+    /// Orientation including grade and banking.
+    pub fn rotation(&self) -> Quat {
         frame(self.forward + Vec3::Y * self.grade, self.right)
     }
 
-    pub(crate) fn lateral(&self, point: Vec3) -> f32 {
+    /// Signed horizontal offset to the right of the center line.
+    pub fn lateral(&self, point: Vec3) -> f32 {
         (point - self.pos).dot(self.right.with_y(0.))
     }
 
-    pub(crate) fn road_y(&self, point: Vec3) -> f32 {
+    /// Surface elevation including banking at the given point.
+    pub fn road_y(&self, point: Vec3) -> f32 {
         self.pos.y + self.right.y * self.lateral(point)
     }
 }
@@ -84,16 +97,21 @@ fn frame(tangent: Vec3, right: Vec3) -> Quat {
     Quat::from_mat3(&glam::Mat3::from_cols(normal.cross(back), normal, back))
 }
 
-pub(crate) struct Wall {
+/// An oriented box for a barrier or obstacle.
+pub struct Wall {
+    /// Center of the box.
     pub pos: Vec3,
+    /// Heading in radians.
     pub yaw: f32,
+    /// Width, height and depth.
     pub size: Vec3,
     pitch: f32,
     roll: f32,
 }
 
 impl Wall {
-    pub(crate) fn rotation(&self) -> Quat {
+    /// Full orientation of the box.
+    pub fn rotation(&self) -> Quat {
         Quat::from_euler(glam::EulerRot::YXZ, self.yaw, self.pitch, self.roll)
     }
 }
@@ -119,10 +137,15 @@ impl Transition {
 
 type RoadMesh = (Vec<Vec3>, Vec<[u32; 3]>);
 
-pub(crate) struct Ramp {
+/// A jump on a straight.
+pub struct Ramp {
+    /// Distance along the center line at the base of the ramp.
     pub station: f32,
+    /// Center of the ramp slab.
     pub pos: Vec3,
+    /// Orientation including the ramp slope.
     pub rotation: Quat,
+    /// Width, thickness and sloped length.
     pub size: Vec3,
 }
 
@@ -206,21 +229,29 @@ impl Span {
     }
 }
 
-pub(crate) struct Track {
+/// Circuit measurements in meters from the starting line.
+pub struct Track {
+    /// Venue of this circuit.
     pub course: Course,
     spans: Vec<Span>,
     hills: Vec<Transition>,
     banks: Vec<Transition>,
     widths: Vec<Transition>,
+    /// Horizontal length of one lap.
     pub length: f32,
+    /// Ordered checkpoint distances.
     pub gates: Vec<f32>,
+    /// Edge barriers.
     pub walls: Vec<Wall>,
+    /// Obstacles within the barriers.
     pub obstacles: Vec<Wall>,
+    /// Jumps in lap order.
     pub ramps: Vec<Ramp>,
 }
 
 impl Track {
-    pub(crate) fn new(course: Course) -> Self {
+    /// Build the circuit from the embedded route description.
+    pub fn new(course: Course) -> Self {
         let profile = course.profile();
         let (mut hills, mut banks, mut widths) = (Vec::new(), Vec::new(), Vec::new());
         let mut obstacles = Vec::new();
@@ -348,7 +379,8 @@ impl Track {
         track
     }
 
-    pub(crate) fn has_hills(&self) -> bool {
+    /// Whether an elevated road surface is needed.
+    pub fn has_hills(&self) -> bool {
         !self.hills.is_empty()
     }
 
@@ -392,7 +424,8 @@ impl Track {
         })
     }
 
-    pub(super) fn road_mesh(&self) -> Option<RoadMesh> {
+    /// Triangle mesh for collisions where the surface departs from the flat tile grid.
+    pub fn road_mesh(&self) -> Option<RoadMesh> {
         if !self.profiled() {
             return None;
         }
@@ -415,8 +448,9 @@ impl Track {
         Some((vertices, faces))
     }
 
-    // The offline exporter uses the same spans and collision shapes as the race.
-    pub(crate) fn layout(&self) -> String {
+    /// The spans and collision shapes used by the scene exporter.
+    #[cfg(feature = "bake")]
+    pub fn layout(&self) -> String {
         let (lo, hi) = self.bounds();
         let mut lines = format!(
             "bounds {} {} {} {} {}\n",
@@ -488,11 +522,13 @@ impl Track {
         lines
     }
 
-    pub(crate) fn signature(course: Course) -> String {
+    /// Portable digest of the layout inputs and geometry revision.
+    pub fn signature(course: Course) -> String {
         route_signature(course.profile().route)
     }
 
-    pub(crate) fn bounds(&self) -> (Vec3, Vec3) {
+    /// Horizontal bounds of the corner centers plus the nominal shoulder.
+    pub fn bounds(&self) -> (Vec3, Vec3) {
         let mut min = Vec3::ZERO;
         let mut max = Vec3::ZERO;
         for span in &self.spans {
@@ -518,9 +554,9 @@ impl Track {
         self.length += length;
     }
 
-    // Start wide, cut the apex and run back out on exit. The shortest
-    // straights blend the run-out of one bend with the next approach.
-    pub(super) fn line(&self, s: f32) -> f32 {
+    /// Start wide, cut the apex and run back out on exit. The shortest
+    /// straights blend the run-out of one bend with the next approach.
+    pub fn line(&self, s: f32) -> f32 {
         let s = s.rem_euclid(self.length);
         let i = self.spans.partition_point(|span| span.start <= s) - 1;
         let span = &self.spans[i];
@@ -539,14 +575,8 @@ impl Track {
         -0.5 * (previous.turn * blend(along) + next.turn * blend(span.length - along))
     }
 
-    pub(super) fn target_speed(
-        &self,
-        s: f32,
-        lane: f32,
-        top: f32,
-        cornering: f32,
-        braking: f32,
-    ) -> f32 {
+    /// Speed allowed by cornering and braking limits on approach to bends.
+    pub fn target_speed(&self, s: f32, lane: f32, top: f32, cornering: f32, braking: f32) -> f32 {
         let s = s.rem_euclid(self.length);
         let mut squared = top * top;
         for span in &self.spans {
@@ -566,7 +596,8 @@ impl Track {
         squared.sqrt()
     }
 
-    pub(crate) fn sample(&self, s: f32) -> Section {
+    /// Road cross section at a lap distance, wrapping at the finish line.
+    pub fn sample(&self, s: f32) -> Section {
         let s = s.rem_euclid(self.length);
         let span = &self.spans[self.spans.partition_point(|span| span.start <= s) - 1];
         let mut row = span.sample(s - span.start);
@@ -586,7 +617,8 @@ impl Track {
         row
     }
 
-    pub(super) fn closest(&self, pos: Vec3) -> (f32, f32) {
+    /// Lap distance and horizontal separation at the nearest point on the center line.
+    pub fn closest(&self, pos: Vec3) -> (f32, f32) {
         let mut nearest = (0.0, f32::INFINITY);
         for span in &self.spans {
             let d = span.project(pos);
