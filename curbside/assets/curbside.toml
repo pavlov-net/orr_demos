@@ -1,0 +1,74 @@
+[[archive]]
+output = "../../target/curbside/shared.orr"
+
+[[archive.asset]]
+name = "density"
+texture = { path = "shared/density.png", settings.usage = "color" }
+
+[[archive.asset]]
+name = "grid"
+materialx = { path = "shared/grid.mtlx", material = "Grid" }
+
+[[archive.asset]]
+name = "stripe"
+materialx = { path = "shared/paint.mtlx", material = "Stripe" }
+
+[[archive.asset]]
+name = "chevron"
+materialx = { path = "shared/paint.mtlx", material = "Chevron" }
+
+[[archive.asset]]
+name = "rubber"
+materialx = { path = "shared/rubber.mtlx", material = "Rubber" }
+
+[[archive.asset]]
+name = "snow-track"
+materialx = { path = "shared/tread.mtlx", material = "SnowTrack" }
+
+[[archive.asset]]
+name = "wet-track"
+materialx = { path = "shared/tread.mtlx", material = "WetTrack" }
+
+[[archive.asset]]
+name = "Manta07"
+usd = { path = "vehicles/Manta07.usda", settings.mesh.position_step_log2 = -20 }
+
+[[archive.asset]]
+name = "Manta24"
+usd = { path = "vehicles/Manta24.usda", settings.mesh.position_step_log2 = -20 }
+
+[[archive.asset]]
+name = "Manta58"
+usd = { path = "vehicles/Manta58.usda", settings.mesh.position_step_log2 = -20 }
+
+[[archive.asset]]
+name = "Manta90"
+usd = { path = "vehicles/Manta90.usda", settings.mesh.position_step_log2 = -20 }
+
+[[archive.asset]]
+name = "Drop"
+usd = { path = "shared/Drop.usda", settings.mesh.position_step_log2 = -23 }
+
+[[archive.asset]]
+name = "Spume"
+usd = { path = "shared/Spume.usdc", settings.mesh.position_step_log2 = -23 }
+
+[[archive.asset]]
+name = "Powder"
+usd = { path = "shared/Powder.usda", settings.mesh.position_step_log2 = -23 }
+
+[[archive.asset]]
+name = "LeftTire"
+usd = { path = "vehicles/LeftTire.usda", settings.mesh.position_step_log2 = -20 }
+
+[[archive.asset]]
+name = "RightTire"
+usd = { path = "vehicles/RightTire.usda", settings.mesh.position_step_log2 = -20 }
+
+[[archive.asset]]
+name = "LeftRim"
+usd = { path = "vehicles/LeftRim.usda", settings.mesh.position_step_log2 = -20 }
+
+[[archive.asset]]
+name = "RightRim"
+usd = { path = "vehicles/RightRim.usda", settings.mesh.position_step_log2 = -20 }

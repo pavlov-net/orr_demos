@@ -1,0 +1,38 @@
+# Corner X Z radius [jump distance from straight start, rise] in meters
+0 -18 4 7.5 0.21
+13 -18 4
+13 -38 4
+-16 -38 4 11 0.18
+-16 -60 4
+0 -60 4
+0 -79 4
+42 -79 4 15 0.245
+42 -62 4
+59 -62 4
+59 -44 4
+40 -44 4
+40 -56 4
+25 -56 4
+25 -32 4
+53 -32 4
+53 -18 4
+18 -18 4
+18 -5 4
+30 -5 4
+30 13 4
+0 13 4 12 0.27
+
+# Quay repairs. Station, side (right = 1), width, height, length.
+obstacle 261.6 -1 0.58 0.45 1.23
+obstacle 268.4 1 0.68 0.45 1.23
+obstacle 284.0 1 0.70 0.45 1.23
+obstacle 285.3 1 0.70 0.45 1.23
+obstacle 292.9 -1 0.75 0.45 1.23
+obstacle 294.2 -1 0.75 0.45 1.23
+
+# Cold store dispatch and the throat between the loading bays.
+obstacle 323.4 -1 0.60 0.43 0.82
+obstacle 330.8 1 0.72 0.64 0.94
+obstacle 338.6 -1 0.66 0.43 0.88
+obstacle 377.7 1 0.52 0.43 0.76
+obstacle 377.7 -1 0.52 0.43 0.76

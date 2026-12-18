@@ -1,0 +1,19 @@
+[package]
+name = "curbside-course"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[features]
+bake = ["dep:png"]
+
+[dependencies]
+anyhow = "1"
+blake3 = "1"
+glam = "0.34"
+orr_pack = "=0.0.2"
+png = { version = "0.18", optional = true }
+
+[lints]
+workspace = true

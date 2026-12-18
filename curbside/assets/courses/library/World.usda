@@ -1,0 +1,12 @@
+#usda 1.0
+# route 2ee2a47104d8383a02cf036872dcf8e8dabd5aa5dd6ed34c22e170d9b0360272
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+def Xform "World"
+{
+    def Xform "Circuit" ( prepend references = @Circuit.usdc@ ) {}
+    def Xform "Scenery" ( prepend references = @Scenery.usdc@ ) {}
+}

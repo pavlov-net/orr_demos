@@ -1,0 +1,58 @@
+# Corner X Z radius [jump distance from straight start, rise] in meters
+0 -36 5 12 0.22
+21 -36 6
+21 -55 4
+-20 -55 5 10 0.22
+-20 -79 5
+61 -79 7 27 0.27
+61 -52 4
+39 -52 5
+39 -30 4
+60 -30 5
+60 19 6 17 0.25
+34 19 6
+34 -16 5 8 0.17
+15 -16 5
+15 19 4
+0 19 5
+
+# Four packed-earth lifts. Keep the five jump decks on level ground.
+hill 1.12 19 32 38 50
+bank -0.19 26 32 38 44
+widen 0.34 25 32 37 42
+widen -0.27 51 58 62 67
+
+hill 1.26 110 126 135 151
+bank -0.17 120 127 134 141
+widen 0.25 118 125 134 140
+
+hill 1.86 170 191 202 221
+bank -0.18 196 204 211 217
+widen -0.30 180 187 192 199
+widen 0.36 199 205 212 219
+widen -0.26 242 249 255 262
+
+hill 0.94 384 394 414 427
+bank 0.16 388 393 399 403
+bank 0.18 405 410 416 422
+widen 0.24 387 394 401 405
+widen -0.19 417 424 428 435
+
+# Reflective drums staggered along the haul road and around the switchback.
+obstacle 22 -1 0.56 0.76 0.56
+obstacle 28 1 0.56 0.76 0.56
+obstacle 41 -1 0.56 0.76 0.56
+obstacle 116 1 0.56 0.76 0.56
+obstacle 123 -1 0.56 0.76 0.56
+obstacle 139 1 0.56 0.76 0.56
+obstacle 147 -1 0.56 0.76 0.56
+obstacle 173 -1 0.56 0.76 0.56
+obstacle 179 1 0.56 0.76 0.56
+obstacle 198 -1 0.56 0.76 0.56
+obstacle 239 1 0.56 0.76 0.56
+obstacle 265 -1 0.56 0.76 0.56
+obstacle 274 1 0.56 0.76 0.56
+obstacle 280 -1 0.56 0.76 0.56
+obstacle 287 1 0.56 0.76 0.56
+obstacle 404 -1 0.56 0.76 0.56
+obstacle 420 1 0.56 0.76 0.56

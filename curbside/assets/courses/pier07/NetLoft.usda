@@ -1,0 +1,1194 @@
+#usda 1.0
+(
+    defaultPrim = "NetLoft"
+    upAxis = "Y"
+    metersPerUnit = 1
+)
+
+def Xform "NetLoft" (
+    prepend references = @geo/NetLoft.usdc@
+)
+{
+    over "Paint_19202a_0" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </NetLoft/Looks/Paint_19202a_0>
+    }
+    over "Paint_196c82_1" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </NetLoft/Looks/Paint_196c82_1>
+    }
+    over "Paint_1e1e20_2" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </NetLoft/Looks/Paint_1e1e20_2>
+    }
+    over "Paint_20575b_3" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </NetLoft/Looks/Paint_20575b_3>
+    }
+    over "Paint_20575b_4" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </NetLoft/Looks/Paint_20575b_4>
+    }
+    over "Paint_228376_5" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </NetLoft/Looks/Paint_228376_5>
+    }
+    over "Paint_296b69_6" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </NetLoft/Looks/Paint_296b69_6>
+    }
+    over "Paint_66412b_7" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </NetLoft/Looks/Paint_66412b_7>
+    }
+    over "Paint_715137_8" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </NetLoft/Looks/Paint_715137_8>
+    }
+    over "Paint_97643b_9" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </NetLoft/Looks/Paint_97643b_9>
+    }
+    over "Paint_9e7946_10" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </NetLoft/Looks/Paint_9e7946_10>
+    }
+    over "Paint_a43420_11" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </NetLoft/Looks/Paint_a43420_11>
+    }
+    over "Paint_b5885f_12" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </NetLoft/Looks/Paint_b5885f_12>
+    }
+    over "Paint_bdd5d6_13" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </NetLoft/Looks/Paint_bdd5d6_13>
+    }
+    over "Paint_c33324_14" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </NetLoft/Looks/Paint_c33324_14>
+    }
+    over "Paint_dad9ca_15" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </NetLoft/Looks/Paint_dad9ca_15>
+    }
+    over "Paint_e3d8b7_16" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </NetLoft/Looks/Paint_e3d8b7_16>
+    }
+    over "Paint_f49d20_17" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </NetLoft/Looks/Paint_f49d20_17>
+    }
+    over "Paint_f54425_18" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </NetLoft/Looks/Paint_f54425_18>
+    }
+    over "Paint_f7a72e_19" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </NetLoft/Looks/Paint_f7a72e_19>
+    }
+    over "Paint_ffae58_20" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </NetLoft/Looks/Paint_ffae58_20>
+    }
+    over "Paint_ffae58_21" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </NetLoft/Looks/Paint_ffae58_21>
+    }
+    over "Paint_ffae58_22" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </NetLoft/Looks/Paint_ffae58_22>
+    }
+    over "Paint_ffd8a1_23" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </NetLoft/Looks/Paint_ffd8a1_23>
+    }
+    over "Paint_fff0c0_24" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </NetLoft/Looks/Paint_fff0c0_24>
+    }
+    over "Metal_334457_25" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </NetLoft/Looks/Metal_334457_25>
+    }
+    over "Metal_37555c_26" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </NetLoft/Looks/Metal_37555c_26>
+    }
+    over "Metal_4a5151_27" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </NetLoft/Looks/Metal_4a5151_27>
+    }
+    over "Metal_554f4d_28" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </NetLoft/Looks/Metal_554f4d_28>
+    }
+    over "Metal_9da5aa_29" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </NetLoft/Looks/Metal_9da5aa_29>
+    }
+    over "Metal_b78945_30" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </NetLoft/Looks/Metal_b78945_30>
+    }
+    def SphereLight "Bulb_0"
+    {
+        float inputs:radius = 0.099
+        float inputs:intensity = 984
+        color3f inputs:color = (1.0000000, 0.7156935, 0.4507858)
+        bool inputs:normalize = true
+        double3 xformOp:translate = (21.264, 6.811, 5.247999)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+    def SphereLight "Bulb_1"
+    {
+        float inputs:radius = 0.099
+        float inputs:intensity = 984
+        color3f inputs:color = (0.5711249, 0.8631572, 1.0000000)
+        bool inputs:normalize = true
+        double3 xformOp:translate = (18.14, 6.811, 5.2479997)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+    def SphereLight "Bulb_2"
+    {
+        float inputs:radius = 0.099
+        float inputs:intensity = 984
+        color3f inputs:color = (1.0000000, 0.7156935, 0.4507858)
+        bool inputs:normalize = true
+        double3 xformOp:translate = (15.015999, 6.811, 5.248)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+    def SphereLight "Bulb_3"
+    {
+        float inputs:radius = 0.099
+        float inputs:intensity = 984
+        color3f inputs:color = (0.5711249, 0.8631572, 1.0000000)
+        bool inputs:normalize = true
+        double3 xformOp:translate = (11.891999, 6.811, 5.248)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+    def SphereLight "Bulb_4"
+    {
+        float inputs:radius = 0.099
+        float inputs:intensity = 408
+        color3f inputs:color = (1.0000000, 0.4232677, 0.0975873)
+        bool inputs:normalize = true
+        double3 xformOp:translate = (22.223, 2.7799997, 0.134)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+    def SphereLight "Bulb_5"
+    {
+        float inputs:radius = 0.099
+        float inputs:intensity = 408
+        color3f inputs:color = (1.0000000, 0.4232677, 0.0975873)
+        bool inputs:normalize = true
+        double3 xformOp:translate = (22.223, 2.7799997, 4.5689993)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+    def SphereLight "Bulb_6"
+    {
+        float inputs:radius = 0.099
+        float inputs:intensity = 408
+        color3f inputs:color = (1.0000000, 0.4232677, 0.0975873)
+        bool inputs:normalize = true
+        double3 xformOp:translate = (25.118, 2.78, -2.095)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+    def Scope "Looks"
+    {
+
+        def Material "Paint_19202a_0"
+        {
+            token outputs:mtlx:surface.connect = </NetLoft/Looks/Paint_19202a_0/Finish.outputs:out>
+            token outputs:surface.connect = </NetLoft/Looks/Paint_19202a_0/Preview.outputs:surface>
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.0097212, 0.0144438, 0.0231534)
+                float inputs:base_metalness = 0
+                float inputs:specular_roughness = 0.31
+                float inputs:coat_weight = 0
+                float inputs:coat_roughness = 0
+                float inputs:emission_luminance = 0
+                color3f inputs:emission_color = (0.0097212, 0.0144438, 0.0231534)
+
+                token outputs:out
+            }
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.0097212, 0.0144438, 0.0231534)
+                float inputs:roughness = 0.31
+                float inputs:metallic = 0
+                float inputs:clearcoat = 0
+                float inputs:clearcoatRoughness = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Paint_196c82_1"
+        {
+            token outputs:mtlx:surface.connect = </NetLoft/Looks/Paint_196c82_1/Finish.outputs:out>
+            token outputs:surface.connect = </NetLoft/Looks/Paint_196c82_1/Preview.outputs:surface>
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.0097212, 0.1499598, 0.2232280)
+                float inputs:base_metalness = 0
+                float inputs:specular_roughness = 0.31
+                float inputs:coat_weight = 0
+                float inputs:coat_roughness = 0
+                float inputs:emission_luminance = 0
+                color3f inputs:emission_color = (0.0097212, 0.1499598, 0.2232280)
+
+                token outputs:out
+            }
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.0097212, 0.1499598, 0.2232280)
+                float inputs:roughness = 0.31
+                float inputs:metallic = 0
+                float inputs:clearcoat = 0
+                float inputs:clearcoatRoughness = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Paint_1e1e20_2"
+        {
+            token outputs:mtlx:surface.connect = </NetLoft/Looks/Paint_1e1e20_2/Finish.outputs:out>
+            token outputs:surface.connect = </NetLoft/Looks/Paint_1e1e20_2/Preview.outputs:surface>
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.0129830, 0.0129830, 0.0144438)
+                float inputs:base_metalness = 0
+                float inputs:specular_roughness = 0.59
+                float inputs:coat_weight = 0
+                float inputs:coat_roughness = 0
+                float inputs:emission_luminance = 0
+                color3f inputs:emission_color = (0.0129830, 0.0129830, 0.0144438)
+
+                token outputs:out
+            }
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.0129830, 0.0129830, 0.0144438)
+                float inputs:roughness = 0.59
+                float inputs:metallic = 0
+                float inputs:clearcoat = 0
+                float inputs:clearcoatRoughness = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Paint_20575b_3"
+        {
+            token outputs:mtlx:surface.connect = </NetLoft/Looks/Paint_20575b_3/Finish.outputs:out>
+            token outputs:surface.connect = </NetLoft/Looks/Paint_20575b_3/Preview.outputs:surface>
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.0144438, 0.0953075, 0.1046165)
+                float inputs:base_metalness = 0
+                float inputs:specular_roughness = 0.29
+                float inputs:coat_weight = 0.38
+                float inputs:coat_roughness = 0.16
+                float inputs:emission_luminance = 0
+                color3f inputs:emission_color = (0.0144438, 0.0953075, 0.1046165)
+
+                token outputs:out
+            }
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.0144438, 0.0953075, 0.1046165)
+                float inputs:roughness = 0.29
+                float inputs:metallic = 0
+                float inputs:clearcoat = 0.38
+                float inputs:clearcoatRoughness = 0.16
+                token outputs:surface
+            }
+        }
+
+        def Material "Paint_20575b_4"
+        {
+            token outputs:mtlx:surface.connect = </NetLoft/Looks/Paint_20575b_4/Finish.outputs:out>
+            token outputs:surface.connect = </NetLoft/Looks/Paint_20575b_4/Preview.outputs:surface>
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.0144438, 0.0953075, 0.1046165)
+                float inputs:base_metalness = 0
+                float inputs:specular_roughness = 0.31
+                float inputs:coat_weight = 0
+                float inputs:coat_roughness = 0
+                float inputs:emission_luminance = 0
+                color3f inputs:emission_color = (0.0144438, 0.0953075, 0.1046165)
+
+                token outputs:out
+            }
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.0144438, 0.0953075, 0.1046165)
+                float inputs:roughness = 0.31
+                float inputs:metallic = 0
+                float inputs:clearcoat = 0
+                float inputs:clearcoatRoughness = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Paint_228376_5"
+        {
+            token outputs:mtlx:surface.connect = </NetLoft/Looks/Paint_228376_5/Finish.outputs:out>
+            token outputs:surface.connect = </NetLoft/Looks/Paint_228376_5/Preview.outputs:surface>
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.0159963, 0.2269659, 0.1811642)
+                float inputs:base_metalness = 0
+                float inputs:specular_roughness = 0.31
+                float inputs:coat_weight = 0
+                float inputs:coat_roughness = 0
+                float inputs:emission_luminance = 0
+                color3f inputs:emission_color = (0.0159963, 0.2269659, 0.1811642)
+
+                token outputs:out
+            }
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.0159963, 0.2269659, 0.1811642)
+                float inputs:roughness = 0.31
+                float inputs:metallic = 0
+                float inputs:clearcoat = 0
+                float inputs:clearcoatRoughness = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Paint_296b69_6"
+        {
+            token outputs:mtlx:surface.connect = </NetLoft/Looks/Paint_296b69_6/Finish.outputs:out>
+            token outputs:surface.connect = </NetLoft/Looks/Paint_296b69_6/Preview.outputs:surface>
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.0221739, 0.1470273, 0.1412633)
+                float inputs:base_metalness = 0
+                float inputs:specular_roughness = 0.346
+                float inputs:coat_weight = 0
+                float inputs:coat_roughness = 0
+                float inputs:emission_luminance = 0
+                color3f inputs:emission_color = (0.0221739, 0.1470273, 0.1412633)
+
+                token outputs:out
+            }
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.0221739, 0.1470273, 0.1412633)
+                float inputs:roughness = 0.346
+                float inputs:metallic = 0
+                float inputs:clearcoat = 0
+                float inputs:clearcoatRoughness = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Paint_66412b_7"
+        {
+            token outputs:mtlx:surface.connect = </NetLoft/Looks/Paint_66412b_7/Finish.outputs:out>
+            token outputs:surface.connect = </NetLoft/Looks/Paint_66412b_7/Preview.outputs:surface>
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.1328683, 0.0528606, 0.0241576)
+                float inputs:base_metalness = 0
+                float inputs:specular_roughness = 0.59
+                float inputs:coat_weight = 0
+                float inputs:coat_roughness = 0
+                float inputs:emission_luminance = 0
+                color3f inputs:emission_color = (0.1328683, 0.0528606, 0.0241576)
+
+                token outputs:out
+            }
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.1328683, 0.0528606, 0.0241576)
+                float inputs:roughness = 0.59
+                float inputs:metallic = 0
+                float inputs:clearcoat = 0
+                float inputs:clearcoatRoughness = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Paint_715137_8"
+        {
+            token outputs:mtlx:surface.connect = </NetLoft/Looks/Paint_715137_8/Finish.outputs:out>
+            token outputs:surface.connect = </NetLoft/Looks/Paint_715137_8/Preview.outputs:surface>
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.1651322, 0.0822827, 0.0382044)
+                float inputs:base_metalness = 0
+                float inputs:specular_roughness = 0.59
+                float inputs:coat_weight = 0
+                float inputs:coat_roughness = 0
+                float inputs:emission_luminance = 0
+                color3f inputs:emission_color = (0.1651322, 0.0822827, 0.0382044)
+
+                token outputs:out
+            }
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.1651322, 0.0822827, 0.0382044)
+                float inputs:roughness = 0.59
+                float inputs:metallic = 0
+                float inputs:clearcoat = 0
+                float inputs:clearcoatRoughness = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Paint_97643b_9"
+        {
+            token outputs:mtlx:surface.connect = </NetLoft/Looks/Paint_97643b_9/Finish.outputs:out>
+            token outputs:surface.connect = </NetLoft/Looks/Paint_97643b_9/Preview.outputs:surface>
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.3094689, 0.1274377, 0.0437350)
+                float inputs:base_metalness = 0
+                float inputs:specular_roughness = 0.59
+                float inputs:coat_weight = 0
+                float inputs:coat_roughness = 0
+                float inputs:emission_luminance = 0
+                color3f inputs:emission_color = (0.3094689, 0.1274377, 0.0437350)
+
+                token outputs:out
+            }
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.3094689, 0.1274377, 0.0437350)
+                float inputs:roughness = 0.59
+                float inputs:metallic = 0
+                float inputs:clearcoat = 0
+                float inputs:clearcoatRoughness = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Paint_9e7946_10"
+        {
+            token outputs:mtlx:surface.connect = </NetLoft/Looks/Paint_9e7946_10/Finish.outputs:out>
+            token outputs:surface.connect = </NetLoft/Looks/Paint_9e7946_10/Preview.outputs:surface>
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.3419144, 0.1912017, 0.0612461)
+                float inputs:base_metalness = 0
+                float inputs:specular_roughness = 0.59
+                float inputs:coat_weight = 0
+                float inputs:coat_roughness = 0
+                float inputs:emission_luminance = 0
+                color3f inputs:emission_color = (0.3419144, 0.1912017, 0.0612461)
+
+                token outputs:out
+            }
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.3419144, 0.1912017, 0.0612461)
+                float inputs:roughness = 0.59
+                float inputs:metallic = 0
+                float inputs:clearcoat = 0
+                float inputs:clearcoatRoughness = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Paint_a43420_11"
+        {
+            token outputs:mtlx:surface.connect = </NetLoft/Looks/Paint_a43420_11/Finish.outputs:out>
+            token outputs:surface.connect = </NetLoft/Looks/Paint_a43420_11/Preview.outputs:surface>
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.3712377, 0.0343398, 0.0144438)
+                float inputs:base_metalness = 0
+                float inputs:specular_roughness = 0.271
+                float inputs:coat_weight = 0
+                float inputs:coat_roughness = 0
+                float inputs:emission_luminance = 0
+                color3f inputs:emission_color = (0.3712377, 0.0343398, 0.0144438)
+
+                token outputs:out
+            }
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.3712377, 0.0343398, 0.0144438)
+                float inputs:roughness = 0.271
+                float inputs:metallic = 0
+                float inputs:clearcoat = 0
+                float inputs:clearcoatRoughness = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Paint_b5885f_12"
+        {
+            token outputs:mtlx:surface.connect = </NetLoft/Looks/Paint_b5885f_12/Finish.outputs:out>
+            token outputs:surface.connect = </NetLoft/Looks/Paint_b5885f_12/Preview.outputs:surface>
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.4620770, 0.2462013, 0.1144354)
+                float inputs:base_metalness = 0
+                float inputs:specular_roughness = 0.59
+                float inputs:coat_weight = 0
+                float inputs:coat_roughness = 0
+                float inputs:emission_luminance = 0
+                color3f inputs:emission_color = (0.4620770, 0.2462013, 0.1144354)
+
+                token outputs:out
+            }
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.4620770, 0.2462013, 0.1144354)
+                float inputs:roughness = 0.59
+                float inputs:metallic = 0
+                float inputs:clearcoat = 0
+                float inputs:clearcoatRoughness = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Paint_bdd5d6_13"
+        {
+            token outputs:mtlx:surface.connect = </NetLoft/Looks/Paint_bdd5d6_13/Finish.outputs:out>
+            token outputs:surface.connect = </NetLoft/Looks/Paint_bdd5d6_13/Preview.outputs:surface>
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.5088813, 0.6653873, 0.6724432)
+                float inputs:base_metalness = 0
+                float inputs:specular_roughness = 0.16
+                float inputs:coat_weight = 0
+                float inputs:coat_roughness = 0
+                float inputs:emission_luminance = 0
+                color3f inputs:emission_color = (0.5088813, 0.6653873, 0.6724432)
+
+                token outputs:out
+            }
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.5088813, 0.6653873, 0.6724432)
+                float inputs:roughness = 0.16
+                float inputs:metallic = 0
+                float inputs:clearcoat = 0
+                float inputs:clearcoatRoughness = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Paint_c33324_14"
+        {
+            token outputs:mtlx:surface.connect = </NetLoft/Looks/Paint_c33324_14/Finish.outputs:out>
+            token outputs:surface.connect = </NetLoft/Looks/Paint_c33324_14/Preview.outputs:surface>
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.5457245, 0.0331048, 0.0176420)
+                float inputs:base_metalness = 0
+                float inputs:specular_roughness = 0.31
+                float inputs:coat_weight = 0
+                float inputs:coat_roughness = 0
+                float inputs:emission_luminance = 0
+                color3f inputs:emission_color = (0.5457245, 0.0331048, 0.0176420)
+
+                token outputs:out
+            }
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.5457245, 0.0331048, 0.0176420)
+                float inputs:roughness = 0.31
+                float inputs:metallic = 0
+                float inputs:clearcoat = 0
+                float inputs:clearcoatRoughness = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Paint_dad9ca_15"
+        {
+            token outputs:mtlx:surface.connect = </NetLoft/Looks/Paint_dad9ca_15/Finish.outputs:out>
+            token outputs:surface.connect = </NetLoft/Looks/Paint_dad9ca_15/Preview.outputs:surface>
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.7011019, 0.6938717, 0.5906188)
+                float inputs:base_metalness = 0
+                float inputs:specular_roughness = 0.262
+                float inputs:coat_weight = 0.631
+                float inputs:coat_roughness = 0.153
+                float inputs:emission_luminance = 0
+                color3f inputs:emission_color = (0.7011019, 0.6938717, 0.5906188)
+
+                token outputs:out
+            }
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.7011019, 0.6938717, 0.5906188)
+                float inputs:roughness = 0.262
+                float inputs:metallic = 0
+                float inputs:clearcoat = 0.631
+                float inputs:clearcoatRoughness = 0.153
+                token outputs:surface
+            }
+        }
+
+        def Material "Paint_e3d8b7_16"
+        {
+            token outputs:mtlx:surface.connect = </NetLoft/Looks/Paint_e3d8b7_16/Finish.outputs:out>
+            token outputs:surface.connect = </NetLoft/Looks/Paint_e3d8b7_16/Preview.outputs:surface>
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.7681512, 0.6866853, 0.4735315)
+                float inputs:base_metalness = 0
+                float inputs:specular_roughness = 0.31
+                float inputs:coat_weight = 0
+                float inputs:coat_roughness = 0
+                float inputs:emission_luminance = 0
+                color3f inputs:emission_color = (0.7681512, 0.6866853, 0.4735315)
+
+                token outputs:out
+            }
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.7681512, 0.6866853, 0.4735315)
+                float inputs:roughness = 0.31
+                float inputs:metallic = 0
+                float inputs:clearcoat = 0
+                float inputs:clearcoatRoughness = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Paint_f49d20_17"
+        {
+            token outputs:mtlx:surface.connect = </NetLoft/Looks/Paint_f49d20_17/Finish.outputs:out>
+            token outputs:surface.connect = </NetLoft/Looks/Paint_f49d20_17/Preview.outputs:surface>
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.9046612, 0.3371636, 0.0144438)
+                float inputs:base_metalness = 0
+                float inputs:specular_roughness = 0.31
+                float inputs:coat_weight = 0.49
+                float inputs:coat_roughness = 0.12
+                float inputs:emission_luminance = 0
+                color3f inputs:emission_color = (0.9046612, 0.3371636, 0.0144438)
+
+                token outputs:out
+            }
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.9046612, 0.3371636, 0.0144438)
+                float inputs:roughness = 0.31
+                float inputs:metallic = 0
+                float inputs:clearcoat = 0.49
+                float inputs:clearcoatRoughness = 0.12
+                token outputs:surface
+            }
+        }
+
+        def Material "Paint_f54425_18"
+        {
+            token outputs:mtlx:surface.connect = </NetLoft/Looks/Paint_f54425_18/Finish.outputs:out>
+            token outputs:surface.connect = </NetLoft/Looks/Paint_f54425_18/Preview.outputs:surface>
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.9130986, 0.0578054, 0.0185002)
+                float inputs:base_metalness = 0
+                float inputs:specular_roughness = 0.31
+                float inputs:coat_weight = 0
+                float inputs:coat_roughness = 0
+                float inputs:emission_luminance = 0
+                color3f inputs:emission_color = (0.9130986, 0.0578054, 0.0185002)
+
+                token outputs:out
+            }
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.9130986, 0.0578054, 0.0185002)
+                float inputs:roughness = 0.31
+                float inputs:metallic = 0
+                float inputs:clearcoat = 0
+                float inputs:clearcoatRoughness = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Paint_f7a72e_19"
+        {
+            token outputs:mtlx:surface.connect = </NetLoft/Looks/Paint_f7a72e_19/Finish.outputs:out>
+            token outputs:surface.connect = </NetLoft/Looks/Paint_f7a72e_19/Preview.outputs:surface>
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.9301109, 0.3864294, 0.0273209)
+                float inputs:base_metalness = 0
+                float inputs:specular_roughness = 0.31
+                float inputs:coat_weight = 0
+                float inputs:coat_roughness = 0
+                float inputs:emission_luminance = 0
+                color3f inputs:emission_color = (0.9301109, 0.3864294, 0.0273209)
+
+                token outputs:out
+            }
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.9301109, 0.3864294, 0.0273209)
+                float inputs:roughness = 0.31
+                float inputs:metallic = 0
+                float inputs:clearcoat = 0
+                float inputs:clearcoatRoughness = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Paint_ffae58_20"
+        {
+            token outputs:mtlx:surface.connect = </NetLoft/Looks/Paint_ffae58_20/Finish.outputs:out>
+            token outputs:surface.connect = </NetLoft/Looks/Paint_ffae58_20/Preview.outputs:surface>
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (1.0000000, 0.4232677, 0.0975873)
+                float inputs:base_metalness = 0
+                float inputs:specular_roughness = 0.32
+                float inputs:coat_weight = 0
+                float inputs:coat_roughness = 0
+                float inputs:emission_luminance = 12
+                color3f inputs:emission_color = (1.0000000, 0.4232677, 0.0975873)
+
+                token outputs:out
+            }
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (1.0000000, 0.4232677, 0.0975873)
+                float inputs:roughness = 0.32
+                float inputs:metallic = 0
+                float inputs:clearcoat = 0
+                float inputs:clearcoatRoughness = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Paint_ffae58_21"
+        {
+            token outputs:mtlx:surface.connect = </NetLoft/Looks/Paint_ffae58_21/Finish.outputs:out>
+            token outputs:surface.connect = </NetLoft/Looks/Paint_ffae58_21/Preview.outputs:surface>
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (1.0000000, 0.4232677, 0.0975873)
+                float inputs:base_metalness = 0
+                float inputs:specular_roughness = 0.32
+                float inputs:coat_weight = 0
+                float inputs:coat_roughness = 0
+                float inputs:emission_luminance = 21
+                color3f inputs:emission_color = (1.0000000, 0.4232677, 0.0975873)
+
+                token outputs:out
+            }
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (1.0000000, 0.4232677, 0.0975873)
+                float inputs:roughness = 0.32
+                float inputs:metallic = 0
+                float inputs:clearcoat = 0
+                float inputs:clearcoatRoughness = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Paint_ffae58_22"
+        {
+            token outputs:mtlx:surface.connect = </NetLoft/Looks/Paint_ffae58_22/Finish.outputs:out>
+            token outputs:surface.connect = </NetLoft/Looks/Paint_ffae58_22/Preview.outputs:surface>
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (1.0000000, 0.4232677, 0.0975873)
+                float inputs:base_metalness = 0
+                float inputs:specular_roughness = 0.32
+                float inputs:coat_weight = 0
+                float inputs:coat_roughness = 0
+                float inputs:emission_luminance = 155
+                color3f inputs:emission_color = (1.0000000, 0.4232677, 0.0975873)
+
+                token outputs:out
+            }
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (1.0000000, 0.4232677, 0.0975873)
+                float inputs:roughness = 0.32
+                float inputs:metallic = 0
+                float inputs:clearcoat = 0
+                float inputs:clearcoatRoughness = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Paint_ffd8a1_23"
+        {
+            token outputs:mtlx:surface.connect = </NetLoft/Looks/Paint_ffd8a1_23/Finish.outputs:out>
+            token outputs:surface.connect = </NetLoft/Looks/Paint_ffd8a1_23/Preview.outputs:surface>
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (1.0000000, 0.6866853, 0.3564001)
+                float inputs:base_metalness = 0
+                float inputs:specular_roughness = 0.32
+                float inputs:coat_weight = 0
+                float inputs:coat_roughness = 0
+                float inputs:emission_luminance = 13
+                color3f inputs:emission_color = (1.0000000, 0.6866853, 0.3564001)
+
+                token outputs:out
+            }
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (1.0000000, 0.6866853, 0.3564001)
+                float inputs:roughness = 0.32
+                float inputs:metallic = 0
+                float inputs:clearcoat = 0
+                float inputs:clearcoatRoughness = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Paint_fff0c0_24"
+        {
+            token outputs:mtlx:surface.connect = </NetLoft/Looks/Paint_fff0c0_24/Finish.outputs:out>
+            token outputs:surface.connect = </NetLoft/Looks/Paint_fff0c0_24/Preview.outputs:surface>
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (1.0000000, 0.8713671, 0.5271151)
+                float inputs:base_metalness = 0
+                float inputs:specular_roughness = 0.32
+                float inputs:coat_weight = 0
+                float inputs:coat_roughness = 0
+                float inputs:emission_luminance = 56
+                color3f inputs:emission_color = (1.0000000, 0.8713671, 0.5271151)
+
+                token outputs:out
+            }
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (1.0000000, 0.8713671, 0.5271151)
+                float inputs:roughness = 0.32
+                float inputs:metallic = 0
+                float inputs:clearcoat = 0
+                float inputs:clearcoatRoughness = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Metal_334457_25"
+        {
+            token outputs:mtlx:surface.connect = </NetLoft/Looks/Metal_334457_25/Finish.outputs:out>
+            token outputs:surface.connect = </NetLoft/Looks/Metal_334457_25/Preview.outputs:surface>
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.0331048, 0.0578054, 0.0953075)
+                float inputs:base_metalness = 1
+                float inputs:specular_roughness = 0.092
+                float inputs:coat_weight = 0
+                float inputs:coat_roughness = 0
+                float inputs:emission_luminance = 0
+                color3f inputs:emission_color = (0.0331048, 0.0578054, 0.0953075)
+
+                token outputs:out
+            }
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.0331048, 0.0578054, 0.0953075)
+                float inputs:roughness = 0.092
+                float inputs:metallic = 1
+                float inputs:clearcoat = 0
+                float inputs:clearcoatRoughness = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Metal_37555c_26"
+        {
+            token outputs:mtlx:surface.connect = </NetLoft/Looks/Metal_37555c_26/Finish.outputs:out>
+            token outputs:surface.connect = </NetLoft/Looks/Metal_37555c_26/Preview.outputs:surface>
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.0382044, 0.0908417, 0.1070231)
+                float inputs:base_metalness = 1
+                float inputs:specular_roughness = 0.31
+                float inputs:coat_weight = 0
+                float inputs:coat_roughness = 0
+                float inputs:emission_luminance = 0
+                color3f inputs:emission_color = (0.0382044, 0.0908417, 0.1070231)
+
+                token outputs:out
+            }
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.0382044, 0.0908417, 0.1070231)
+                float inputs:roughness = 0.31
+                float inputs:metallic = 1
+                float inputs:clearcoat = 0
+                float inputs:clearcoatRoughness = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Metal_4a5151_27"
+        {
+            token outputs:mtlx:surface.connect = </NetLoft/Looks/Metal_4a5151_27/Finish.outputs:out>
+            token outputs:surface.connect = </NetLoft/Looks/Metal_4a5151_27/Preview.outputs:surface>
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.0684782, 0.0822827, 0.0822827)
+                float inputs:base_metalness = 1
+                float inputs:specular_roughness = 0.473
+                float inputs:coat_weight = 0
+                float inputs:coat_roughness = 0
+                float inputs:emission_luminance = 0
+                color3f inputs:emission_color = (0.0684782, 0.0822827, 0.0822827)
+
+                token outputs:out
+            }
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.0684782, 0.0822827, 0.0822827)
+                float inputs:roughness = 0.473
+                float inputs:metallic = 1
+                float inputs:clearcoat = 0
+                float inputs:clearcoatRoughness = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Metal_554f4d_28"
+        {
+            token outputs:mtlx:surface.connect = </NetLoft/Looks/Metal_554f4d_28/Finish.outputs:out>
+            token outputs:surface.connect = </NetLoft/Looks/Metal_554f4d_28/Preview.outputs:surface>
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.0908417, 0.0781874, 0.0742136)
+                float inputs:base_metalness = 1
+                float inputs:specular_roughness = 0.46
+                float inputs:coat_weight = 0
+                float inputs:coat_roughness = 0
+                float inputs:emission_luminance = 0
+                color3f inputs:emission_color = (0.0908417, 0.0781874, 0.0742136)
+
+                token outputs:out
+            }
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.0908417, 0.0781874, 0.0742136)
+                float inputs:roughness = 0.46
+                float inputs:metallic = 1
+                float inputs:clearcoat = 0
+                float inputs:clearcoatRoughness = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Metal_9da5aa_29"
+        {
+            token outputs:mtlx:surface.connect = </NetLoft/Looks/Metal_9da5aa_29/Finish.outputs:out>
+            token outputs:surface.connect = </NetLoft/Looks/Metal_9da5aa_29/Preview.outputs:surface>
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.3371636, 0.3762621, 0.4019778)
+                float inputs:base_metalness = 1
+                float inputs:specular_roughness = 0.27
+                float inputs:coat_weight = 0
+                float inputs:coat_roughness = 0
+                float inputs:emission_luminance = 0
+                color3f inputs:emission_color = (0.3371636, 0.3762621, 0.4019778)
+
+                token outputs:out
+            }
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.3371636, 0.3762621, 0.4019778)
+                float inputs:roughness = 0.27
+                float inputs:metallic = 1
+                float inputs:clearcoat = 0
+                float inputs:clearcoatRoughness = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Metal_b78945_30"
+        {
+            token outputs:mtlx:surface.connect = </NetLoft/Looks/Metal_b78945_30/Finish.outputs:out>
+            token outputs:surface.connect = </NetLoft/Looks/Metal_b78945_30/Preview.outputs:surface>
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.4735315, 0.2501583, 0.0595112)
+                float inputs:base_metalness = 1
+                float inputs:specular_roughness = 0.257
+                float inputs:coat_weight = 0
+                float inputs:coat_roughness = 0
+                float inputs:emission_luminance = 0
+                color3f inputs:emission_color = (0.4735315, 0.2501583, 0.0595112)
+
+                token outputs:out
+            }
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.4735315, 0.2501583, 0.0595112)
+                float inputs:roughness = 0.257
+                float inputs:metallic = 1
+                float inputs:clearcoat = 0
+                float inputs:clearcoatRoughness = 0
+                token outputs:surface
+            }
+        }
+    }
+}

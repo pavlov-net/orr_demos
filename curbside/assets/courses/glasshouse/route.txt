@@ -1,0 +1,27 @@
+# Corner X Z radius [jump distance from straight start, rise] in meters
+0 -31 5 12 0.18
+-21 -31 4
+-21 -56 6
+2 -56 5
+2 -76 5
+44 -76 7 11 0.2
+44 -55 4
+22 -55 5
+22 -40 5
+59 -40 7
+59 16 6 15 0.22
+40 16 5
+40 -21 5 9 0.16
+18 -21 6
+18 16 6
+0 16 5
+
+# The broad nursery straight leads through staggered planters.
+widen -0.28 152 162 174 182
+widen 0.26 205 211 224 230
+widen -0.32 338 344 350 357
+obstacle 59 1 0.58 0.43 0.65
+obstacle 83 -1 0.58 0.43 0.65
+obstacle 212 -1 0.58 0.43 0.65
+obstacle 222 1 0.58 0.43 0.65
+obstacle 378 -1 0.58 0.43 0.65

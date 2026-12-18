@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<materialx version="1.39">
+  <image name="StripeMask" type="float">
+    <input name="file" type="filename" value="stripe.png"/>
+  </image>
+  <open_pbr_surface name="StripePaint" type="surfaceshader">
+    <input name="base_color" type="color3" value="0.768, 0.687, 0.474"/>
+    <input name="specular_roughness" type="float" value="0.5"/>
+    <input name="geometry_opacity" type="float" nodename="StripeMask"/>
+  </open_pbr_surface>
+  <surfacematerial name="Stripe" type="material">
+    <input name="surfaceshader" type="surfaceshader" nodename="StripePaint"/>
+  </surfacematerial>
+  <image name="ChevronMask" type="float">
+    <input name="file" type="filename" value="chevron.png"/>
+  </image>
+  <open_pbr_surface name="ChevronPaint" type="surfaceshader">
+    <input name="base_color" type="color3" value="0.930, 0.386, 0.027"/>
+    <input name="specular_roughness" type="float" value="0.5"/>
+    <input name="geometry_opacity" type="float" nodename="ChevronMask"/>
+  </open_pbr_surface>
+  <surfacematerial name="Chevron" type="material">
+    <input name="surfaceshader" type="surfaceshader" nodename="ChevronPaint"/>
+  </surfacematerial>
+</materialx>

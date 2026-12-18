@@ -1,0 +1,940 @@
+#usda 1.0
+(
+    defaultPrim = "Manta24"
+    upAxis = "Y"
+    metersPerUnit = 1
+)
+
+def Xform "Manta24" (
+    prepend references = @geo/Manta24.usdc@
+)
+{
+    over "Paint_04c0e1_0" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Manta24/Looks/Paint_04c0e1_0>
+    }
+    over "Paint_111519_1" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Manta24/Looks/Paint_111519_1>
+    }
+    over "Paint_182956_2" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Manta24/Looks/Paint_182956_2>
+    }
+    over "Paint_202330_3" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Manta24/Looks/Paint_202330_3>
+    }
+    over "Paint_d6f8ff_4" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Manta24/Looks/Paint_d6f8ff_4>
+    }
+    over "Paint_e8faf7_5" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Manta24/Looks/Paint_e8faf7_5>
+    }
+    over "Paint_ff150d_6" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Manta24/Looks/Paint_ff150d_6>
+    }
+    over "Paint_ff170a_7" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Manta24/Looks/Paint_ff170a_7>
+    }
+    over "Paint_ff6319_8" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Manta24/Looks/Paint_ff6319_8>
+    }
+    over "Paint_ff9820_9" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Manta24/Looks/Paint_ff9820_9>
+    }
+    over "Paint_ffd62b_10" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Manta24/Looks/Paint_ffd62b_10>
+    }
+    over "Paint_fff0d8_11" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Manta24/Looks/Paint_fff0d8_11>
+    }
+    over "Paint_fff6df_12" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Manta24/Looks/Paint_fff6df_12>
+    }
+    over "Metal_223445_13" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Manta24/Looks/Metal_223445_13>
+    }
+    over "Metal_424b54_14" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Manta24/Looks/Metal_424b54_14>
+    }
+    over "Metal_452c21_15" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Manta24/Looks/Metal_452c21_15>
+    }
+    over "Metal_525969_16" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Manta24/Looks/Metal_525969_16>
+    }
+    over "Metal_535d5e_17" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Manta24/Looks/Metal_535d5e_17>
+    }
+    over "Metal_575965_18" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Manta24/Looks/Metal_575965_18>
+    }
+    over "Metal_991125_19" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Manta24/Looks/Metal_991125_19>
+    }
+    over "Metal_aba79f_20" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Manta24/Looks/Metal_aba79f_20>
+    }
+    over "Metal_abbcc7_21" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Manta24/Looks/Metal_abbcc7_21>
+    }
+    over "Metal_e3e3db_22" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Manta24/Looks/Metal_e3e3db_22>
+    }
+    over "Metal_ef5c37_23" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Manta24/Looks/Metal_ef5c37_23>
+    }
+    over "Metal_f2b953_24" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Manta24/Looks/Metal_f2b953_24>
+    }
+    def Scope "Looks"
+    {
+
+        def Material "Paint_04c0e1_0"
+        {
+            token outputs:mtlx:surface.connect = </Manta24/Looks/Paint_04c0e1_0/Finish.outputs:out>
+            token outputs:surface.connect = </Manta24/Looks/Paint_04c0e1_0/Preview.outputs:surface>
+
+            def Shader "Coordinates"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+            def Shader "Clearcoat"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @RallyCoat.png@
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </Manta24/Looks/Paint_04c0e1_0/Coordinates.outputs:result>
+                token inputs:wrapS = "clamp"
+                token inputs:wrapT = "clamp"
+                float4 inputs:scale = (0.0945, 0.0945, 0.0945, 1)
+                float4 inputs:fallback = (0.6666667, 0.6666667, 0.6666667, 1)
+                float outputs:r
+            }
+            def Shader "Finish"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.0012141, 0.5271151, 0.7529422)
+                float inputs:base_metalness = 0.54
+                float inputs:specular_roughness = 0.255
+                float inputs:coat_ior = 1.59
+                float inputs:coat_weight = 1
+                float inputs:coat_roughness.connect = </Manta24/Looks/Paint_04c0e1_0/Clearcoat.outputs:r>
+                float inputs:emission_luminance = 0
+                color3f inputs:emission_color = (0.0012141, 0.5271151, 0.7529422)
+
+                token outputs:out
+            }
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.0012141, 0.5271151, 0.7529422)
+                float inputs:roughness = 0.255
+                float inputs:metallic = 0.54
+                float inputs:clearcoat = 1
+                float inputs:clearcoatRoughness.connect = </Manta24/Looks/Paint_04c0e1_0/Clearcoat.outputs:r>
+                token outputs:surface
+            }
+        }
+
+        def Material "Paint_111519_1"
+        {
+            token outputs:mtlx:surface.connect = </Manta24/Looks/Paint_111519_1/Finish.outputs:out>
+            token outputs:surface.connect = </Manta24/Looks/Paint_111519_1/Preview.outputs:surface>
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.0056054, 0.0074990, 0.0097212)
+                float inputs:base_metalness = 0
+                float inputs:specular_roughness = 0.51
+                float inputs:coat_weight = 0
+                float inputs:coat_roughness = 0
+                float inputs:emission_luminance = 0
+                color3f inputs:emission_color = (0.0056054, 0.0074990, 0.0097212)
+
+                token outputs:out
+            }
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.0056054, 0.0074990, 0.0097212)
+                float inputs:roughness = 0.51
+                float inputs:metallic = 0
+                float inputs:clearcoat = 0
+                float inputs:clearcoatRoughness = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Paint_182956_2"
+        {
+            token outputs:mtlx:surface.connect = </Manta24/Looks/Paint_182956_2/Finish.outputs:out>
+            token outputs:surface.connect = </Manta24/Looks/Paint_182956_2/Preview.outputs:surface>
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.0091341, 0.0221739, 0.0930590)
+                float inputs:base_metalness = 0.41
+                float inputs:specular_roughness = 0.23
+                float inputs:coat_ior = 1.59
+                float inputs:coat_weight = 1
+                float inputs:coat_roughness = 0.06
+                float inputs:emission_luminance = 0
+                color3f inputs:emission_color = (0.0091341, 0.0221739, 0.0930590)
+
+                token outputs:out
+            }
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.0091341, 0.0221739, 0.0930590)
+                float inputs:roughness = 0.23
+                float inputs:metallic = 0.41
+                float inputs:clearcoat = 1
+                float inputs:clearcoatRoughness = 0.06
+                token outputs:surface
+            }
+        }
+
+        def Material "Paint_202330_3"
+        {
+            token outputs:mtlx:surface.connect = </Manta24/Looks/Paint_202330_3/Finish.outputs:out>
+            token outputs:surface.connect = </Manta24/Looks/Paint_202330_3/Preview.outputs:surface>
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.0144438, 0.0168074, 0.0295568)
+                float inputs:base_metalness = 0
+                float inputs:specular_roughness = 0.325
+                float inputs:coat_ior = 1.52
+                float inputs:coat_weight = 0.55
+                float inputs:coat_roughness = 0.175
+                float inputs:emission_luminance = 0
+                color3f inputs:emission_color = (0.0144438, 0.0168074, 0.0295568)
+
+                token outputs:out
+            }
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.0144438, 0.0168074, 0.0295568)
+                float inputs:roughness = 0.325
+                float inputs:metallic = 0
+                float inputs:clearcoat = 0.55
+                float inputs:clearcoatRoughness = 0.175
+                token outputs:surface
+            }
+        }
+
+        def Material "Paint_d6f8ff_4"
+        {
+            token outputs:mtlx:surface.connect = </Manta24/Looks/Paint_d6f8ff_4/Finish.outputs:out>
+            token outputs:surface.connect = </Manta24/Looks/Paint_d6f8ff_4/Preview.outputs:surface>
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.6724432, 0.9386857, 1.0000000)
+                float inputs:base_metalness = 0
+                float inputs:specular_roughness = 0.32
+                float inputs:coat_weight = 0
+                float inputs:coat_roughness = 0
+                float inputs:emission_luminance = 240
+                color3f inputs:emission_color = (0.6724432, 0.9386857, 1.0000000)
+
+                token outputs:out
+            }
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.6724432, 0.9386857, 1.0000000)
+                float inputs:roughness = 0.32
+                float inputs:metallic = 0
+                float inputs:clearcoat = 0
+                float inputs:clearcoatRoughness = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Paint_e8faf7_5"
+        {
+            token outputs:mtlx:surface.connect = </Manta24/Looks/Paint_e8faf7_5/Finish.outputs:out>
+            token outputs:surface.connect = </Manta24/Looks/Paint_e8faf7_5/Preview.outputs:surface>
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.8069522, 0.9559733, 0.9301109)
+                float inputs:base_metalness = 0
+                float inputs:specular_roughness = 0.32
+                float inputs:coat_ior = 1.56
+                float inputs:coat_weight = 1
+                float inputs:coat_roughness = 0.098
+                float inputs:emission_luminance = 0
+                color3f inputs:emission_color = (0.8069522, 0.9559733, 0.9301109)
+
+                token outputs:out
+            }
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.8069522, 0.9559733, 0.9301109)
+                float inputs:roughness = 0.32
+                float inputs:metallic = 0
+                float inputs:clearcoat = 1
+                float inputs:clearcoatRoughness = 0.098
+                token outputs:surface
+            }
+        }
+
+        def Material "Paint_ff150d_6"
+        {
+            token outputs:mtlx:surface.connect = </Manta24/Looks/Paint_ff150d_6/Finish.outputs:out>
+            token outputs:surface.connect = </Manta24/Looks/Paint_ff150d_6/Preview.outputs:surface>
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (1.0000000, 0.0074990, 0.0040247)
+                float inputs:base_metalness = 0
+                float inputs:specular_roughness = 0.32
+                float inputs:coat_weight = 1
+                float inputs:coat_roughness = 0.105
+                float inputs:emission_luminance = 95
+                color3f inputs:emission_color = (1.0000000, 0.0074990, 0.0040247)
+
+                token outputs:out
+            }
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (1.0000000, 0.0074990, 0.0040247)
+                float inputs:roughness = 0.32
+                float inputs:metallic = 0
+                float inputs:clearcoat = 1
+                float inputs:clearcoatRoughness = 0.105
+                token outputs:surface
+            }
+        }
+
+        def Material "Paint_ff170a_7"
+        {
+            token outputs:mtlx:surface.connect = </Manta24/Looks/Paint_ff170a_7/Finish.outputs:out>
+            token outputs:surface.connect = </Manta24/Looks/Paint_ff170a_7/Preview.outputs:surface>
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (1.0000000, 0.0085681, 0.0030353)
+                float inputs:base_metalness = 0
+                float inputs:specular_roughness = 0.32
+                float inputs:coat_weight = 0
+                float inputs:coat_roughness = 0
+                float inputs:emission_luminance = 88
+                color3f inputs:emission_color = (1.0000000, 0.0085681, 0.0030353)
+
+                token outputs:out
+            }
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (1.0000000, 0.0085681, 0.0030353)
+                float inputs:roughness = 0.32
+                float inputs:metallic = 0
+                float inputs:clearcoat = 0
+                float inputs:clearcoatRoughness = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Paint_ff6319_8"
+        {
+            token outputs:mtlx:surface.connect = </Manta24/Looks/Paint_ff6319_8/Finish.outputs:out>
+            token outputs:surface.connect = </Manta24/Looks/Paint_ff6319_8/Preview.outputs:surface>
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (1.0000000, 0.1247718, 0.0097212)
+                float inputs:base_metalness = 0
+                float inputs:specular_roughness = 0.32
+                float inputs:coat_weight = 1
+                float inputs:coat_roughness = 0.13
+                float inputs:emission_luminance = 14
+                color3f inputs:emission_color = (1.0000000, 0.1247718, 0.0097212)
+
+                token outputs:out
+            }
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (1.0000000, 0.1247718, 0.0097212)
+                float inputs:roughness = 0.32
+                float inputs:metallic = 0
+                float inputs:clearcoat = 1
+                float inputs:clearcoatRoughness = 0.13
+                token outputs:surface
+            }
+        }
+
+        def Material "Paint_ff9820_9"
+        {
+            token outputs:mtlx:surface.connect = </Manta24/Looks/Paint_ff9820_9/Finish.outputs:out>
+            token outputs:surface.connect = </Manta24/Looks/Paint_ff9820_9/Preview.outputs:surface>
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (1.0000000, 0.3139887, 0.0144438)
+                float inputs:base_metalness = 0
+                float inputs:specular_roughness = 0.32
+                float inputs:coat_weight = 0
+                float inputs:coat_roughness = 0
+                float inputs:emission_luminance = 74
+                color3f inputs:emission_color = (1.0000000, 0.3139887, 0.0144438)
+
+                token outputs:out
+            }
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (1.0000000, 0.3139887, 0.0144438)
+                float inputs:roughness = 0.32
+                float inputs:metallic = 0
+                float inputs:clearcoat = 0
+                float inputs:clearcoatRoughness = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Paint_ffd62b_10"
+        {
+            token outputs:mtlx:surface.connect = </Manta24/Looks/Paint_ffd62b_10/Finish.outputs:out>
+            token outputs:surface.connect = </Manta24/Looks/Paint_ffd62b_10/Preview.outputs:surface>
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (1.0000000, 0.6724432, 0.0241576)
+                float inputs:base_metalness = 0.3
+                float inputs:specular_roughness = 0.25
+                float inputs:coat_ior = 1.59
+                float inputs:coat_weight = 1
+                float inputs:coat_roughness = 0.074
+                float inputs:emission_luminance = 0
+                color3f inputs:emission_color = (1.0000000, 0.6724432, 0.0241576)
+
+                token outputs:out
+            }
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (1.0000000, 0.6724432, 0.0241576)
+                float inputs:roughness = 0.25
+                float inputs:metallic = 0.3
+                float inputs:clearcoat = 1
+                float inputs:clearcoatRoughness = 0.074
+                token outputs:surface
+            }
+        }
+
+        def Material "Paint_fff0d8_11"
+        {
+            token outputs:mtlx:surface.connect = </Manta24/Looks/Paint_fff0d8_11/Finish.outputs:out>
+            token outputs:surface.connect = </Manta24/Looks/Paint_fff0d8_11/Preview.outputs:surface>
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (1.0000000, 0.8713671, 0.6866853)
+                float inputs:base_metalness = 0
+                float inputs:specular_roughness = 0.32
+                float inputs:coat_weight = 0.53
+                float inputs:coat_roughness = 0.17
+                float inputs:emission_luminance = 4
+                color3f inputs:emission_color = (1.0000000, 0.8713671, 0.6866853)
+
+                token outputs:out
+            }
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (1.0000000, 0.8713671, 0.6866853)
+                float inputs:roughness = 0.32
+                float inputs:metallic = 0
+                float inputs:clearcoat = 0.53
+                float inputs:clearcoatRoughness = 0.17
+                token outputs:surface
+            }
+        }
+
+        def Material "Paint_fff6df_12"
+        {
+            token outputs:mtlx:surface.connect = </Manta24/Looks/Paint_fff6df_12/Finish.outputs:out>
+            token outputs:surface.connect = </Manta24/Looks/Paint_fff6df_12/Preview.outputs:surface>
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (1.0000000, 0.9215819, 0.7379104)
+                float inputs:base_metalness = 0
+                float inputs:specular_roughness = 0.32
+                float inputs:coat_ior = 1.56
+                float inputs:coat_weight = 1
+                float inputs:coat_roughness = 0.098
+                float inputs:emission_luminance = 0
+                color3f inputs:emission_color = (1.0000000, 0.9215819, 0.7379104)
+
+                token outputs:out
+            }
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (1.0000000, 0.9215819, 0.7379104)
+                float inputs:roughness = 0.32
+                float inputs:metallic = 0
+                float inputs:clearcoat = 1
+                float inputs:clearcoatRoughness = 0.098
+                token outputs:surface
+            }
+        }
+
+        def Material "Metal_223445_13"
+        {
+            token outputs:mtlx:surface.connect = </Manta24/Looks/Metal_223445_13/Finish.outputs:out>
+            token outputs:surface.connect = </Manta24/Looks/Metal_223445_13/Preview.outputs:surface>
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.034, 0.062, 0.086)
+                float inputs:base_metalness = 1
+                float inputs:specular_roughness = 0.082
+                float inputs:coat_ior = 1.59
+                float inputs:coat_weight = 1
+                float inputs:coat_roughness = 0.043
+                float inputs:emission_luminance = 0
+                color3f inputs:emission_color = (0.034, 0.062, 0.086)
+
+                token outputs:out
+            }
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.034, 0.062, 0.086)
+                float inputs:roughness = 0.082
+                float inputs:metallic = 1
+                float inputs:clearcoat = 1
+                float inputs:clearcoatRoughness = 0.043
+                token outputs:surface
+            }
+        }
+
+        def Material "Metal_424b54_14"
+        {
+            token outputs:mtlx:surface.connect = </Manta24/Looks/Metal_424b54_14/Finish.outputs:out>
+            token outputs:surface.connect = </Manta24/Looks/Metal_424b54_14/Preview.outputs:surface>
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.0544803, 0.0703601, 0.0886556)
+                float inputs:base_metalness = 1
+                float inputs:specular_roughness = 0.29
+                float inputs:coat_weight = 0
+                float inputs:coat_roughness = 0
+                float inputs:emission_luminance = 0
+                color3f inputs:emission_color = (0.0544803, 0.0703601, 0.0886556)
+
+                token outputs:out
+            }
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.0544803, 0.0703601, 0.0886556)
+                float inputs:roughness = 0.29
+                float inputs:metallic = 1
+                float inputs:clearcoat = 0
+                float inputs:clearcoatRoughness = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Metal_452c21_15"
+        {
+            token outputs:mtlx:surface.connect = </Manta24/Looks/Metal_452c21_15/Finish.outputs:out>
+            token outputs:surface.connect = </Manta24/Looks/Metal_452c21_15/Preview.outputs:surface>
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.0595112, 0.0251869, 0.0152085)
+                float inputs:base_metalness = 1
+                float inputs:specular_roughness = 0.4
+                float inputs:coat_weight = 0
+                float inputs:coat_roughness = 0
+                float inputs:emission_luminance = 0
+                color3f inputs:emission_color = (0.0595112, 0.0251869, 0.0152085)
+
+                token outputs:out
+            }
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.0595112, 0.0251869, 0.0152085)
+                float inputs:roughness = 0.4
+                float inputs:metallic = 1
+                float inputs:clearcoat = 0
+                float inputs:clearcoatRoughness = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Metal_525969_16"
+        {
+            token outputs:mtlx:surface.connect = </Manta24/Looks/Metal_525969_16/Finish.outputs:out>
+            token outputs:surface.connect = </Manta24/Looks/Metal_525969_16/Preview.outputs:surface>
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.0843762, 0.0998987, 0.1412633)
+                float inputs:base_metalness = 1
+                float inputs:specular_roughness = 0.27
+                float inputs:coat_weight = 0
+                float inputs:coat_roughness = 0
+                float inputs:emission_luminance = 0
+                color3f inputs:emission_color = (0.0843762, 0.0998987, 0.1412633)
+
+                token outputs:out
+            }
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.0843762, 0.0998987, 0.1412633)
+                float inputs:roughness = 0.27
+                float inputs:metallic = 1
+                float inputs:clearcoat = 0
+                float inputs:clearcoatRoughness = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Metal_535d5e_17"
+        {
+            token outputs:mtlx:surface.connect = </Manta24/Looks/Metal_535d5e_17/Finish.outputs:out>
+            token outputs:surface.connect = </Manta24/Looks/Metal_535d5e_17/Preview.outputs:surface>
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.0865005, 0.1094617, 0.1119324)
+                float inputs:base_metalness = 1
+                float inputs:specular_roughness = 0.48
+                float inputs:coat_weight = 0
+                float inputs:coat_roughness = 0
+                float inputs:emission_luminance = 0
+                color3f inputs:emission_color = (0.0865005, 0.1094617, 0.1119324)
+
+                token outputs:out
+            }
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.0865005, 0.1094617, 0.1119324)
+                float inputs:roughness = 0.48
+                float inputs:metallic = 1
+                float inputs:clearcoat = 0
+                float inputs:clearcoatRoughness = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Metal_575965_18"
+        {
+            token outputs:mtlx:surface.connect = </Manta24/Looks/Metal_575965_18/Finish.outputs:out>
+            token outputs:surface.connect = </Manta24/Looks/Metal_575965_18/Preview.outputs:surface>
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.0953075, 0.0998987, 0.1301365)
+                float inputs:base_metalness = 1
+                float inputs:specular_roughness = 0.31
+                float inputs:coat_weight = 0
+                float inputs:coat_roughness = 0
+                float inputs:emission_luminance = 0
+                color3f inputs:emission_color = (0.0953075, 0.0998987, 0.1301365)
+
+                token outputs:out
+            }
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.0953075, 0.0998987, 0.1301365)
+                float inputs:roughness = 0.31
+                float inputs:metallic = 1
+                float inputs:clearcoat = 0
+                float inputs:clearcoatRoughness = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Metal_991125_19"
+        {
+            token outputs:mtlx:surface.connect = </Manta24/Looks/Metal_991125_19/Finish.outputs:out>
+            token outputs:surface.connect = </Manta24/Looks/Metal_991125_19/Preview.outputs:surface>
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.3185468, 0.0056054, 0.0185002)
+                float inputs:base_metalness = 1
+                float inputs:specular_roughness = 0.25
+                float inputs:coat_weight = 1
+                float inputs:coat_roughness = 0.075
+                float inputs:emission_luminance = 0
+                color3f inputs:emission_color = (0.3185468, 0.0056054, 0.0185002)
+
+                token outputs:out
+            }
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.3185468, 0.0056054, 0.0185002)
+                float inputs:roughness = 0.25
+                float inputs:metallic = 1
+                float inputs:clearcoat = 1
+                float inputs:clearcoatRoughness = 0.075
+                token outputs:surface
+            }
+        }
+
+        def Material "Metal_aba79f_20"
+        {
+            token outputs:mtlx:surface.connect = </Manta24/Looks/Metal_aba79f_20/Finish.outputs:out>
+            token outputs:surface.connect = </Manta24/Looks/Metal_aba79f_20/Preview.outputs:surface>
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.4072402, 0.3864294, 0.3467041)
+                float inputs:base_metalness = 1
+                float inputs:specular_roughness = 0.17
+                float inputs:coat_weight = 0
+                float inputs:coat_roughness = 0
+                float inputs:emission_luminance = 0
+                color3f inputs:emission_color = (0.4072402, 0.3864294, 0.3467041)
+
+                token outputs:out
+            }
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.4072402, 0.3864294, 0.3467041)
+                float inputs:roughness = 0.17
+                float inputs:metallic = 1
+                float inputs:clearcoat = 0
+                float inputs:clearcoatRoughness = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Metal_abbcc7_21"
+        {
+            token outputs:mtlx:surface.connect = </Manta24/Looks/Metal_abbcc7_21/Finish.outputs:out>
+            token outputs:surface.connect = </Manta24/Looks/Metal_abbcc7_21/Preview.outputs:surface>
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.84, 0.88, 0.91)
+                float inputs:base_metalness = 1
+                float inputs:specular_roughness = 0.046
+                float inputs:coat_weight = 0
+                float inputs:coat_roughness = 0
+                float inputs:emission_luminance = 0
+                color3f inputs:emission_color = (0.84, 0.88, 0.91)
+
+                token outputs:out
+            }
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.84, 0.88, 0.91)
+                float inputs:roughness = 0.046
+                float inputs:metallic = 1
+                float inputs:clearcoat = 0
+                float inputs:clearcoatRoughness = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Metal_e3e3db_22"
+        {
+            token outputs:mtlx:surface.connect = </Manta24/Looks/Metal_e3e3db_22/Finish.outputs:out>
+            token outputs:surface.connect = </Manta24/Looks/Metal_e3e3db_22/Preview.outputs:surface>
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.7681512, 0.7681512, 0.7083758)
+                float inputs:base_metalness = 1
+                float inputs:specular_roughness = 0.148
+                float inputs:coat_weight = 0
+                float inputs:coat_roughness = 0
+                float inputs:emission_luminance = 0
+                color3f inputs:emission_color = (0.7681512, 0.7681512, 0.7083758)
+
+                token outputs:out
+            }
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.7681512, 0.7681512, 0.7083758)
+                float inputs:roughness = 0.148
+                float inputs:metallic = 1
+                float inputs:clearcoat = 0
+                float inputs:clearcoatRoughness = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "Metal_ef5c37_23"
+        {
+            token outputs:mtlx:surface.connect = </Manta24/Looks/Metal_ef5c37_23/Finish.outputs:out>
+            token outputs:surface.connect = </Manta24/Looks/Metal_ef5c37_23/Preview.outputs:surface>
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.8631572, 0.1070231, 0.0382044)
+                float inputs:base_metalness = 1
+                float inputs:specular_roughness = 0.24
+                float inputs:coat_weight = 0.5
+                float inputs:coat_roughness = 0.18
+                float inputs:emission_luminance = 0
+                color3f inputs:emission_color = (0.8631572, 0.1070231, 0.0382044)
+
+                token outputs:out
+            }
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.8631572, 0.1070231, 0.0382044)
+                float inputs:roughness = 0.24
+                float inputs:metallic = 1
+                float inputs:clearcoat = 0.5
+                float inputs:clearcoatRoughness = 0.18
+                token outputs:surface
+            }
+        }
+
+        def Material "Metal_f2b953_24"
+        {
+            token outputs:mtlx:surface.connect = </Manta24/Looks/Metal_f2b953_24/Finish.outputs:out>
+            token outputs:surface.connect = </Manta24/Looks/Metal_f2b953_24/Preview.outputs:surface>
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.8879231, 0.4851499, 0.0865005)
+                float inputs:base_metalness = 1
+                float inputs:specular_roughness = 0.25
+                float inputs:coat_weight = 0
+                float inputs:coat_roughness = 0
+                float inputs:emission_luminance = 0
+                color3f inputs:emission_color = (0.8879231, 0.4851499, 0.0865005)
+
+                token outputs:out
+            }
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.8879231, 0.4851499, 0.0865005)
+                float inputs:roughness = 0.25
+                float inputs:metallic = 1
+                float inputs:clearcoat = 0
+                float inputs:clearcoatRoughness = 0
+                token outputs:surface
+            }
+        }
+    }
+}

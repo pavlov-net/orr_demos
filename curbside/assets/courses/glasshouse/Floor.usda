@@ -1,0 +1,55 @@
+#usda 1.0
+(
+    defaultPrim = "Pavement"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Mesh "Pavement" (
+    prepend apiSchemas = ["MaterialBindingAPI"]
+)
+{
+    uniform token subdivisionScheme = "none"
+    point3f[] points = [(0, 0, 0), (3, 0, 0), (3, 0, -3), (0, 0, -3)]
+    int[] faceVertexCounts = [4]
+    int[] faceVertexIndices = [0, 1, 2, 3]
+    texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1)] (
+        interpolation = "vertex"
+    )
+    rel material:binding = </Pavement/Bed>
+
+    def Material "Bed"
+    {
+        token outputs:mtlx:surface.connect = </Pavement/Bed/Stone.outputs:out>
+        token outputs:mtlx:displacement.connect = </Pavement/Bed/Relief.outputs:out>
+        def Shader "Stone"
+        {
+            uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+            token outputs:out
+        }
+        def Shader "Relief"
+        {
+            uniform token info:id = "ND_displacement_float"
+            float inputs:displacement.connect = </Pavement/Bed/Depth.outputs:r>
+            token outputs:out
+        }
+        def Shader "Depth"
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @depth.png@
+            token inputs:sourceColorSpace = "raw"
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float4 inputs:scale = (-0.003, -0.003, -0.003, 1)
+            float4 inputs:bias = (0.001, 0.001, 0.001, 0)
+            float2 inputs:st.connect = </Pavement/Bed/UV.outputs:result>
+            float outputs:r
+        }
+        def Shader "UV"
+        {
+            uniform token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st"
+            float2 outputs:result
+        }
+    }
+}

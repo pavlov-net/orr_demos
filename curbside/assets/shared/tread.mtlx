@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<materialx version="1.39">
+  <image name="print" type="float">
+    <input name="file" type="filename" value="tread.png"/>
+  </image>
+  <image name="film" type="float">
+    <input name="file" type="filename" value="film.png"/>
+  </image>
+  <image name="groove" type="vector3">
+    <input name="file" type="filename" value="rut.png"/>
+  </image>
+  <normalmap name="profile" type="vector3">
+    <input name="in" type="vector3" nodename="groove"/>
+  </normalmap>
+  <open_pbr_surface name="packed" type="surfaceshader">
+    <input name="base_color" type="color3" value="0.26, 0.33, 0.41"/>
+    <input name="specular_roughness" type="float" value="0.37"/>
+    <input name="geometry_normal" type="vector3" nodename="profile"/>
+    <input name="geometry_opacity" type="float" nodename="print"/>
+  </open_pbr_surface>
+  <open_pbr_surface name="damp" type="surfaceshader">
+    <input name="specular_roughness" type="float" value="0.09"/>
+    <input name="geometry_opacity" type="float" nodename="film"/>
+  </open_pbr_surface>
+  <surfacematerial name="SnowTrack" type="material">
+    <input name="surfaceshader" type="surfaceshader" nodename="packed"/>
+  </surfacematerial>
+  <surfacematerial name="WetTrack" type="material">
+    <input name="surfaceshader" type="surfaceshader" nodename="damp"/>
+  </surfacematerial>
+</materialx>

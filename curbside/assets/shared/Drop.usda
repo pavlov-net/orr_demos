@@ -1,0 +1,50 @@
+#usda 1.0
+(
+    defaultPrim = "Drop"
+    upAxis = "Y"
+    metersPerUnit = 1
+)
+
+def Xform "Drop" (
+    prepend references = @geo/Drop.usdc@
+)
+{
+    over "Paint_f4ffff_0" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </Drop/Looks/Paint_f4ffff_0>
+    }
+
+    def Scope "Looks"
+    {
+
+        def Material "Paint_f4ffff_0"
+        {
+            token outputs:mtlx:surface.connect = </Drop/Looks/Paint_f4ffff_0/Finish.outputs:out>
+            token outputs:surface.connect = </Drop/Looks/Paint_f4ffff_0/Preview.outputs:surface>
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+                color3f inputs:base_color = (0.9046612, 1.0000000, 1.0000000)
+                float inputs:specular_ior = 1.333
+                float inputs:specular_roughness = 0.055
+                float inputs:transmission_weight = 0.67
+
+                token outputs:out
+            }
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.9046612, 1.0000000, 1.0000000)
+                float inputs:roughness = 0.055
+                float inputs:ior = 1.333
+                float inputs:opacity = 0.33
+                float inputs:clearcoat = 0
+                float inputs:clearcoatRoughness = 0
+                token outputs:surface
+            }
+        }
+    }
+}

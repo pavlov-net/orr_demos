@@ -1,0 +1,83 @@
+#usda 1.0
+(
+    defaultPrim = "Koi"
+    metersPerUnit = 1
+    upAxis = "Y"
+)
+
+def Xform "Koi"
+{
+    def Mesh "SaltAndSun" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        uniform token subdivisionScheme = "none"
+        point3f[] points = [(22.95, 0.25, 5.98), (10.21, 0.25, 5.98), (10.21, 6.85, 5.98), (22.95, 6.85, 5.98)]
+        int[] faceVertexCounts = [4]
+        int[] faceVertexIndices = [0, 1, 2, 3]
+        texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1)] (
+            interpolation = "vertex"
+        )
+        rel material:binding = </Koi/Pigment>
+    }
+    def Material "Pigment"
+    {
+        token outputs:mtlx:surface.connect = </Koi/Pigment/Enamel.outputs:out>
+        token outputs:surface.connect = </Koi/Pigment/Preview.outputs:surface>
+        def Shader "Enamel"
+        {
+            uniform token info:id = "ND_open_pbr_surface_surfaceshader"
+            color3f inputs:base_color.connect = </Koi/Pigment/Mural.outputs:rgb>
+            vector3f inputs:geometry_normal.connect = </Koi/Pigment/Normal.outputs:out>
+            float inputs:base_diffuse_roughness = 0.54
+            float inputs:specular_roughness = 0.74
+            token outputs:out
+        }
+        def Shader "Preview"
+        {
+            uniform token info:id = "UsdPreviewSurface"
+            color3f inputs:diffuseColor.connect = </Koi/Pigment/Mural.outputs:rgb>
+            float inputs:roughness = 0.74
+            token outputs:surface
+        }
+        def Shader "Normal"
+        {
+            uniform token info:id = "ND_normalmap"
+            vector3f inputs:in.connect = </Koi/Pigment/Plaster.outputs:rgb>
+            vector3f outputs:out
+        }
+        def Shader "Plaster"
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @render-normal.png@
+            token inputs:sourceColorSpace = "raw"
+            token inputs:wrapS = "repeat"
+            token inputs:wrapT = "repeat"
+            float2 inputs:st.connect = </Koi/Pigment/Meters.outputs:result>
+            float3 outputs:rgb
+        }
+        def Shader "Meters"
+        {
+            uniform token info:id = "UsdTransform2d"
+            float2 inputs:in.connect = </Koi/Pigment/UV.outputs:result>
+            float2 inputs:scale = (12.74, 6.6)
+            float2 outputs:result
+        }
+        def Shader "Mural"
+        {
+            uniform token info:id = "UsdUVTexture"
+            asset inputs:file = @koi.png@
+            token inputs:sourceColorSpace = "sRGB"
+            token inputs:wrapS = "clamp"
+            token inputs:wrapT = "clamp"
+            float2 inputs:st.connect = </Koi/Pigment/UV.outputs:result>
+            float3 outputs:rgb
+        }
+        def Shader "UV"
+        {
+            uniform token info:id = "UsdPrimvarReader_float2"
+            string inputs:varname = "st"
+            float2 outputs:result
+        }
+    }
+}

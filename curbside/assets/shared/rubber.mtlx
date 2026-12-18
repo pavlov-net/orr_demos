@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<materialx version="1.39">
+  <image name="smear" type="float">
+    <input name="file" type="filename" value="rubber.png"/>
+  </image>
+  <open_pbr_surface name="compound" type="surfaceshader">
+    <input name="base_color" type="color3" value="0.009, 0.008, 0.007"/>
+    <input name="specular_roughness" type="float" value="0.33"/>
+    <input name="geometry_opacity" type="float" nodename="smear"/>
+  </open_pbr_surface>
+  <surfacematerial name="Rubber" type="material">
+    <input name="surfaceshader" type="surfaceshader" nodename="compound"/>
+  </surfacematerial>
+</materialx>
